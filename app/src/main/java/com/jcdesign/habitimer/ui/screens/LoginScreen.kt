@@ -1,4 +1,4 @@
-package com.jcdesign.habitimer
+package com.jcdesign.habitimer.ui.screens
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Column
@@ -78,7 +78,7 @@ fun LoginScreen(
         ) {
             Text(
                 text = "Login",
-                style = Typography.bodyMedium
+                style = Typography.bodySmall
             )
         }
     }
