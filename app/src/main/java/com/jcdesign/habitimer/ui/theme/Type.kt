@@ -11,7 +11,21 @@ val Typography = Typography(
     bodyLarge = TextStyle(
         fontFamily = Comfortaa,
         fontWeight = FontWeight.Bold,
+        fontSize = 18.sp,
+        lineHeight = 24.sp,
+        letterSpacing = 0.5.sp
+    ),
+    bodyMedium = TextStyle(
+        fontFamily = Comfortaa,
+        fontWeight = FontWeight.Bold,
         fontSize = 15.sp,
+        lineHeight = 24.sp,
+        letterSpacing = 0.5.sp
+    ),
+    bodySmall = TextStyle(
+        fontFamily = Comfortaa,
+        fontWeight = FontWeight.Bold,
+        fontSize = 14.sp,
         lineHeight = 24.sp,
         letterSpacing = 0.5.sp
     ),
