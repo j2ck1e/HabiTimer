@@ -1,4 +1,4 @@
-package com.jcdesign.habitimer.ui.screens
+package com.jcdesign.habits.dashboard.screens
 
 import android.content.res.Configuration
 import androidx.compose.foundation.background
@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -27,26 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.jcdesign.habitimer.ui.theme.HabiTimerTheme
-import com.jcdesign.habitimer.ui.theme.Typography
 
-// --- Модель данных ---
-data class Habit(
-    val id: Int,
-    val title: String,
-    val description: String,
-    val progress: Int // от 0 до 100
-)
-
-// --- Заглушка данных ---
-private val sampleHabits = listOf(
-    Habit(1, "Wake up early", "06:00 AM", 80),
-    Habit(2, "Morning workout", "30 min", 65),
-    Habit(3, "Read a book", "20 pages", 45),
-    Habit(4, "Meditation", "10 min", 90),
-    Habit(5, "Drink water", "8 glasses", 70),
-    Habit(6, "Learn Kotlin", "1 hour", 35),
-)
 
 @Preview(
     showBackground = true,
