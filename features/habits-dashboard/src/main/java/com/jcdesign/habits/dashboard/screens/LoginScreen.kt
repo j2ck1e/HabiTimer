@@ -1,4 +1,4 @@
-package com.jcdesign.habitimer.ui.screens
+package com.jcdesign.habits.dashboard.screens
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Column
@@ -17,7 +17,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.jcdesign.habitimer.ui.theme.Typography
 
 import androidx.compose.material3.Surface
 import com.jcdesign.habitimer.ui.theme.HabiTimerTheme

@@ -24,3 +24,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "HabiTimer"
 include(":app")
+include(":database")
+include(":features:habits-dashboard")
+include(":data")
