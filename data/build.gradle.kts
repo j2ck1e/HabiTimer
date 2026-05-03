@@ -37,4 +37,6 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
 
     implementation(project(":database"))
+
+    implementation(libs.jakarta.inject)
 }

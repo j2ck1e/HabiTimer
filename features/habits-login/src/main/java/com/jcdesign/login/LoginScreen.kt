@@ -1,4 +1,4 @@
-package com.jcdesign.habits.dashboard.screens
+package com.jcdesign.login
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Column
