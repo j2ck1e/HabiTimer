@@ -19,7 +19,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 import androidx.compose.material3.Surface
-import com.jcdesign.habitimer.ui.theme.HabiTimerTheme
+import com.jcdesign.habitimer.ui.theme.Typography
 
 @Preview(
     showBackground = true,
@@ -32,14 +32,7 @@ import com.jcdesign.habitimer.ui.theme.HabiTimerTheme
 )
 @Composable
 fun LoginScreenPreview() {
-    HabiTimerTheme {
-        Surface(
-            modifier = Modifier.fillMaxSize(),
-            color = MaterialTheme.colorScheme.background
-        ) {
-            LoginScreen()
-        }
-    }
+    LoginScreen()
 }
 
 @Composable

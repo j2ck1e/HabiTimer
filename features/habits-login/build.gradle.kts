@@ -53,6 +53,7 @@ dependencies {
 
     implementation(libs.kotlinx.coroutines.android)
     implementation(project(":data"))
+    implementation(project(":core:ui"))
 
     implementation(libs.dagger.hilt.android)
     ksp(libs.dagger.hilt.compiler)

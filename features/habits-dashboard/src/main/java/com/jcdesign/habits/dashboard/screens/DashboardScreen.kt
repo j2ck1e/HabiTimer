@@ -11,14 +11,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -26,6 +24,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.jcdesign.habitimer.ui.theme.Typography
+import com.jcdesign.habits.dashboard.HabitUi
 
 
 @Preview(
@@ -39,23 +39,13 @@ import androidx.compose.ui.unit.dp
 )
 @Composable
 fun DashboardScreenPreview() {
-    HabiTimerTheme {
-        Surface(
-            modifier = Modifier.fillMaxSize(),
-            color = MaterialTheme.colorScheme.background
-        ) {
-            DashboardScreen(
-                habitsList = sampleHabits,
-                onItemClick = { }
-            )
-        }
-    }
+
 }
 
 @Composable
 fun DashboardScreen(
     modifier: Modifier = Modifier,
-    habitsList: List<Habit>,
+    habitsList: List<HabitUi>,
     onItemClick: () -> Unit = { }
 ) {
     Column(
@@ -120,7 +110,7 @@ fun DashboardScreen(
 
 @Composable
 private fun HabitCard(
-    habit: Habit,
+    habit: HabitUi,
     onClick: () -> Unit = {}
 ) {
     Card(
@@ -139,30 +129,9 @@ private fun HabitCard(
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(
-                modifier = Modifier
-                    .size(48.dp)
-                    .clip(RoundedCornerShape(24.dp))
-                    .background(
-                        color = if (habit.progress >= 70)
-                            MaterialTheme.colorScheme.background
-                        else
-                            MaterialTheme.colorScheme.primary
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = "${habit.progress}%",
-                    style = Typography.bodyMedium,
-                    color = if (habit.progress >= 70)
-                        MaterialTheme.colorScheme.primary
-                    else
-                        MaterialTheme.colorScheme.onPrimary
-                )
-            }
+
 
             Spacer(modifier = Modifier.width(12.dp))
-            // Кружок с прогрессом
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = habit.title,

@@ -3,7 +3,7 @@ package com.jcdesign.habitimer.ui.theme
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import com.jcdesign.habitimer.R
+import com.jcdesign.ui.R
 
 val Comfortaa = FontFamily(
     Font(R.font.comfortaa_light, weight = FontWeight.Light),
