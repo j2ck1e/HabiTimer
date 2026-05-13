@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.jcdesign.habits"
+    namespace = "com.jcdesign.habits.dashboard"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -55,7 +55,7 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
     implementation(libs.kotlinx.coroutines.android)
-    implementation(project(":data"))
+    implementation(project(":data:habits"))
     implementation(project(":core:ui"))
 
     implementation(libs.dagger.hilt.android)

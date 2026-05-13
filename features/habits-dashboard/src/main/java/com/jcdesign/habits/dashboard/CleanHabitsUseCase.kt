@@ -1,6 +1,6 @@
 package com.jcdesign.habits.dashboard
 
-import com.jcdesign.data.HabitsRepository
+import com.jcdesign.habits.HabitsRepository
 import javax.inject.Inject
 
 class CleanHabitsUseCase @Inject constructor(

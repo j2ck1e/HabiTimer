@@ -1,8 +1,6 @@
 package com.jcdesign.habits.dashboard
 
-import com.jcdesign.data.HabitsRepository
-import com.jcdesign.data.model.Habit
-import kotlinx.coroutines.flow.map
+import com.jcdesign.habits.HabitsRepository
 import javax.inject.Inject
 
 class RemoveHabitUseCase @Inject constructor(

@@ -2,6 +2,7 @@ package com.jcdesign.habitimer
 
 import android.content.Context
 import com.jcdesign.habits.database.HabitsDatabase
+import com.jcdesign.security.EncryptedStorage
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -19,4 +20,12 @@ object AppModule {
         return HabitsDatabase(context)
     }
 
+    @Provides
+    @Singleton
+    fun provideEncryptedStorage(@ApplicationContext context: Context): EncryptedStorage {
+        return EncryptedStorage(context)
+    }
+
 }
+
+

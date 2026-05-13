@@ -1,7 +1,6 @@
 package com.jcdesign.habits.dashboard
 
-import com.jcdesign.data.HabitsRepository
-import com.jcdesign.data.model.Habit
+import com.jcdesign.habits.HabitsRepository
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 

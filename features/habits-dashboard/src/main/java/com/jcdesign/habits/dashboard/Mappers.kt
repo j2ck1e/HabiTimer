@@ -1,6 +1,6 @@
 package com.jcdesign.habits.dashboard
 
-import com.jcdesign.data.model.Habit
+import com.jcdesign.habits.model.Habit
 
 internal fun Habit.toHabitUi(): HabitUi {
     return HabitUi(

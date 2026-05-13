@@ -26,6 +26,7 @@ rootProject.name = "HabiTimer"
 include(":app")
 include(":database")
 include(":features:habits-dashboard")
-include(":data")
 include(":features:habits-login")
 include(":core:ui")
+include(":data:habits")
+include(":data:security")

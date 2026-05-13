@@ -52,7 +52,7 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
     implementation(libs.kotlinx.coroutines.android)
-    implementation(project(":data"))
+    implementation(project(":data:security"))
     implementation(project(":core:ui"))
 
     implementation(libs.dagger.hilt.android)

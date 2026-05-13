@@ -57,10 +57,13 @@ dependencies {
     implementation(libs.dagger.hilt.android)
     ksp(libs.dagger.hilt.compiler)
 
+    implementation(libs.androidx.security)
+
 
     implementation(project(":core:ui"))
     implementation(project(":features:habits-login"))
     implementation(project(":features:habits-dashboard"))
-    implementation(project(":data"))
+    implementation(project(":data:habits"))
+    implementation(project(":data:security"))
     implementation(project(":database"))
 }
