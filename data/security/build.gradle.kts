@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.jcdesign.security"
+    namespace = "ru.jcdesign.security"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1

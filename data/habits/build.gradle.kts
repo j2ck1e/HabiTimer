@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.jcdesign.habits"
+    namespace = "ru.jcdesign.habits"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1

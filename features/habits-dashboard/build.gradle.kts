@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.jcdesign.habits.dashboard"
+    namespace = "ru.jcdesign.habits.dashboard"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
