@@ -32,3 +32,11 @@ google-services.json
 
 # Android Profiling
 *.hprof
+/.opencode/agents/android-dev.md
+/.opencode/context/naming.md
+/.opencode/context/project-structure.md
+/.opencode/skills/architecture/SKILL.md
+/.opencode/skills/compose/SKILL.md
+/.opencode/skills/coroutines/SKILL.md
+/.opencode/skills/gradle/SKILL.md
+/.opencode/skills/room/SKILL.md
