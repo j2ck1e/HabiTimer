@@ -1,0 +1,9 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>NewLineAtEndOfFile:HabitDBO.kt:ru.jcdesign.habits.database.models.HabitDBO.kt</ID>
+    <ID>NewLineAtEndOfFile:HabitsDao.kt:ru.jcdesign.habits.database.dao.HabitsDao.kt</ID>
+    <ID>NewLineAtEndOfFile:HabitsRoomDatabase.kt:ru.jcdesign.habits.database.HabitsRoomDatabase.kt</ID>
+  </CurrentIssues>
+</SmellBaseline>

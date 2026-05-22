@@ -1,0 +1,7 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>NewLineAtEndOfFile:HabitsApplication.kt:ru.jcdesign.habitimer.HabitsApplication.kt</ID>
+  </CurrentIssues>
+</SmellBaseline>

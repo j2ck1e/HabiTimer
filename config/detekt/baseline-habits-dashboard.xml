@@ -1,0 +1,12 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>EmptyFunctionBlock:DashboardScreen.kt:{ }</ID>
+    <ID>NewLineAtEndOfFile:AddHabitUseCase.kt:ru.jcdesign.habits.dashboard.AddHabitUseCase.kt</ID>
+    <ID>NewLineAtEndOfFile:CleanHabitsUseCase.kt:ru.jcdesign.habits.dashboard.CleanHabitsUseCase.kt</ID>
+    <ID>NewLineAtEndOfFile:DashboardScreen.kt:ru.jcdesign.habits.dashboard.screens.DashboardScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:DashboardUiState.kt:ru.jcdesign.habits.dashboard.DashboardUiState.kt</ID>
+    <ID>NewLineAtEndOfFile:Mappers.kt:ru.jcdesign.habits.dashboard.Mappers.kt</ID>
+  </CurrentIssues>
+</SmellBaseline>

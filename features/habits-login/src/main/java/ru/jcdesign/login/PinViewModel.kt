@@ -39,6 +39,7 @@ class PinViewModel @Inject constructor(
     fun onPinConfirmed(pin: String) {
         if (pin == firstPin) {
             pinRepository.savePin(pin)
+            _state.value = PinScreenState.Success
             _events.trySend(PinEvent.NavigateToDashboard)
         } else {
             _state.value = PinScreenState.Mismatch("PIN codes do not match")
@@ -46,8 +47,12 @@ class PinViewModel @Inject constructor(
     }
 
     fun onPinEntered(pin: String) {
-        if (pinRepository.verifyPin(pin)) _events.trySend(PinEvent.NavigateToDashboard)
-        else _state.value = PinScreenState.WrongPin("Wrong PIN")
+        if (pinRepository.verifyPin(pin)) {
+            _state.value = PinScreenState.Success
+            _events.trySend(PinEvent.NavigateToDashboard)
+        } else {
+            _state.value = PinScreenState.WrongPin("Wrong PIN")
+        }
     }
 
     fun clearError() {

@@ -5,4 +5,21 @@ plugins {
     alias(libs.plugins.android.library) apply false
     alias(libs.plugins.ksp) apply false
     alias(libs.plugins.dagger.hilt.android) apply false
+    alias(libs.plugins.detekt)
+}
+
+subprojects {
+    apply(plugin = "dev.detekt")
+
+    detekt {
+        buildUponDefaultConfig = true
+        allRules = false
+        config.setFrom("$rootDir/config/detekt/detekt.yml")
+        baseline = file("$rootDir/config/detekt/baseline-${project.name}.xml")
+    }
+
+    // Разрешаем запуск detekt сразу после detektBaseline (Gradle 9.3+ validation)
+    tasks.matching { it.name == "detekt" }.configureEach {
+        mustRunAfter(tasks.matching { it.name == "detektBaseline" })
+    }
 }

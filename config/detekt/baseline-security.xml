@@ -1,0 +1,10 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>MagicNumber:EncryptedStorage.kt:EncryptedStorage$128</ID>
+    <ID>NewLineAtEndOfFile:EncryptedStorage.kt:ru.jcdesign.security.EncryptedStorage.kt</ID>
+    <ID>NewLineAtEndOfFile:PinRepository.kt:ru.jcdesign.security.PinRepository.kt</ID>
+    <ID>ReturnCount:PinRepository.kt:PinRepository$fun verifyPin: Boolean</ID>
+  </CurrentIssues>
+</SmellBaseline>

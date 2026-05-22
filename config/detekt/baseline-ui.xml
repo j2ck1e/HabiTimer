@@ -1,0 +1,9 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>NewLineAtEndOfFile:Comfortaa.kt:ru.jcdesign.habitimer.ui.theme.Comfortaa.kt</ID>
+    <ID>NewLineAtEndOfFile:Theme.kt:ru.jcdesign.habitimer.ui.theme.Theme.kt</ID>
+    <ID>NewLineAtEndOfFile:Type.kt:ru.jcdesign.habitimer.ui.theme.Type.kt</ID>
+  </CurrentIssues>
+</SmellBaseline>

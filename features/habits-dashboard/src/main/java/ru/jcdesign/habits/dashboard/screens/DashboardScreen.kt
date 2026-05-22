@@ -1,6 +1,5 @@
 package ru.jcdesign.habits.dashboard.screens
 
-import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,38 +13,31 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import ru.jcdesign.habitimer.ui.theme.Typography
+import ru.jcdesign.habits.dashboard.DashboardViewModel
 import ru.jcdesign.habits.dashboard.HabitUi
-
-
-@Preview(
-    showBackground = true,
-    uiMode = Configuration.UI_MODE_NIGHT_YES,
-    name = "Dark Mode"
-)
-@Preview(
-    showBackground = true,
-    name = "Light Mode"
-)
-@Composable
-fun DashboardScreenPreview() {
-
-}
 
 @Composable
 fun DashboardScreen(
     modifier: Modifier = Modifier,
-    habitsList: List<HabitUi>,
+    viewModel: DashboardViewModel = viewModel(),
+    onAddHabitClick: () -> Unit = { },
     onItemClick: () -> Unit = { }
 ) {
     Column(
@@ -81,18 +73,35 @@ fun DashboardScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Top
             ) {
-                Text(
-                    modifier = Modifier.padding(top = 16.dp),
-                    text = "My habits",
-                    style = Typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.background
-                )
+                val habitsList by viewModel.habits.collectAsState()
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                ) {
+                    Text(
+                        modifier = Modifier.align(Alignment.Center),
+                        text = "My habits",
+                        style = Typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.background
+                    )
+                    IconButton(
+                        onClick = { viewModel.addHabit(HabitUi(0, "Title", "Description", 0)) },
+                        modifier = Modifier.align(Alignment.CenterEnd)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Add,
+                            contentDescription = "Add habit",
+                            tint = MaterialTheme.colorScheme.background
+                        )
+                    }
+                }
                 LazyColumn(
                     modifier
                         .fillMaxSize()
                         .padding(vertical = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
+
                     items(
                         count = habitsList.size,
                         key = { index -> habitsList[index].id }

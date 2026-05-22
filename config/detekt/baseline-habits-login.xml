@@ -1,0 +1,11 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>EmptyKotlinFile:EnterPinScreen.kt:.EnterPinScreen.kt</ID>
+    <ID>LongMethod:SetPinScreen.kt:@Composable fun SetPinScreen</ID>
+    <ID>NewLineAtEndOfFile:PinEvent.kt:ru.jcdesign.login.PinEvent.kt</ID>
+    <ID>NewLineAtEndOfFile:PinScreenState.kt:ru.jcdesign.login.PinScreenState.kt</ID>
+    <ID>NewLineAtEndOfFile:PinViewModel.kt:ru.jcdesign.login.PinViewModel.kt</ID>
+  </CurrentIssues>
+</SmellBaseline>

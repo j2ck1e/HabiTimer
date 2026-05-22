@@ -1,0 +1,9 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>NewLineAtEndOfFile:Habit.kt:ru.jcdesign.habits.model.Habit.kt</ID>
+    <ID>NewLineAtEndOfFile:HabitsRepository.kt:ru.jcdesign.habits.HabitsRepository.kt</ID>
+    <ID>NewLineAtEndOfFile:Mappers.kt:ru.jcdesign.habits.Mappers.kt</ID>
+  </CurrentIssues>
+</SmellBaseline>
