@@ -41,8 +41,8 @@ private fun DashboardScreenPreview() {
     HabiTimerTheme {
         DashboardContent(
             habits = listOf(
-                HabitUi(1, "Зарядка", "Каждое утро", 0),
-                HabitUi(2, "Чтение", "30 мин", 0),
+                HabitUi(1, "Зарядка", "Каждое утро", System.currentTimeMillis() - 5 * 24 * 60 * 60 * 1000L,),
+                HabitUi(2, "Чтение", "30 мин", System.currentTimeMillis() - 5 * 24 * 60 * 60 * 1000L,),
             ),
             onAddHabitClick = { },
             onItemClick = { },
@@ -59,7 +59,7 @@ fun DashboardScreen(
     val habitsList by viewModel.habits.collectAsState()
     DashboardContent(
         habits = habitsList,
-        onAddHabitClick = { viewModel.addHabit(HabitUi(0, "Title", "Description", 0)) },
+        onAddHabitClick = { viewModel.addHabit(HabitUi(0, "Title", "Description", System.currentTimeMillis() - 5 * 24 * 60 * 60 * 1000L)) },
         onItemClick = onItemClick,
         modifier = modifier,
     )
@@ -142,47 +142,6 @@ private fun DashboardContent(
                         )
                     }
                 }
-            }
-        }
-    }
-}
-
-@Composable
-private fun HabitCard(
-    habit: HabitUi,
-    onClick: () -> Unit = {}
-) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp)),
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.onBackground
-        ),
-        onClick = onClick
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-
-
-            Spacer(modifier = Modifier.width(12.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = habit.title,
-                    style = Typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = habit.description,
-                    style = Typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onPrimary
-                )
             }
         }
     }
