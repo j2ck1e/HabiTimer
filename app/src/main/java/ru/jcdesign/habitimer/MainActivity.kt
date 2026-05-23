@@ -4,18 +4,19 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Scaffold
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import ru.jcdesign.habitimer.ui.theme.HabiTimerTheme
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import dagger.hilt.android.AndroidEntryPoint
-import ru.jcdesign.habits.dashboard.HabitUi
+import ru.jcdesign.habitimer.navigation.Screens
+import ru.jcdesign.habitimer.ui.theme.HabiTimerTheme
 import ru.jcdesign.habits.dashboard.screens.DashboardScreen
 import ru.jcdesign.login.screens.SetPinScreen
 
@@ -25,27 +26,28 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-
         setContent {
             HabiTimerTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    SetPinScreen(modifier = Modifier.padding(innerPadding))
-
-//                    var habits by remember { mutableStateOf(emptyList<HabitUi>()) }
-//                    LaunchedEffect(Unit) {
-//                        habits = listOf(
-//                            HabitUi(
-//                                id = 1,
-//                                title = "Title",
-//                                description = "Description",
-//                                startTimeMillis = 0L
-//                            )
-//                        )
-//                    }
-//
-//                    DashboardScreen(
-//                        modifier = Modifier.padding(innerPadding),
-//                    )
+                    val navController = rememberNavController()
+                    NavHost(navController = navController, startDestination = Screens.PinScreen) {
+                        composable<Screens.PinScreen> {
+                            SetPinScreen(
+                                modifier = Modifier.padding(innerPadding),
+                                onNavigateToDashboard = {
+                                    navController.navigate(Screens.DashBoardScreen) {
+                                        popUpTo(Screens.PinScreen) {
+                                            inclusive = true
+                                        }
+                                    }
+                                })
+                        }
+                        composable<Screens.DashBoardScreen> {
+                            DashboardScreen(
+                                modifier = Modifier.padding(innerPadding)
+                            )
+                        }
+                    }
                 }
             }
         }

@@ -27,18 +27,50 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.navigation.compose.hiltViewModel
+import ru.jcdesign.habitimer.ui.theme.HabiTimerTheme
 import ru.jcdesign.habitimer.ui.theme.Typography
 import ru.jcdesign.habits.dashboard.DashboardViewModel
 import ru.jcdesign.habits.dashboard.HabitUi
 
+@Preview
+@Composable
+private fun DashboardScreenPreview() {
+    HabiTimerTheme {
+        DashboardContent(
+            habits = listOf(
+                HabitUi(1, "Зарядка", "Каждое утро", 0),
+                HabitUi(2, "Чтение", "30 мин", 0),
+            ),
+            onAddHabitClick = { },
+            onItemClick = { },
+        )
+    }
+}
 @Composable
 fun DashboardScreen(
     modifier: Modifier = Modifier,
-    viewModel: DashboardViewModel = viewModel(),
+    viewModel: DashboardViewModel = hiltViewModel(),
     onAddHabitClick: () -> Unit = { },
-    onItemClick: () -> Unit = { }
+    onItemClick: () -> Unit = { },
+) {
+    val habitsList by viewModel.habits.collectAsState()
+    DashboardContent(
+        habits = habitsList,
+        onAddHabitClick = { viewModel.addHabit(HabitUi(0, "Title", "Description", 0)) },
+        onItemClick = onItemClick,
+        modifier = modifier,
+    )
+}
+
+@Composable
+private fun DashboardContent(
+    habits: List<HabitUi>,
+    onAddHabitClick: () -> Unit,
+    onItemClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Column(
         modifier = modifier.fillMaxSize(),
@@ -73,7 +105,6 @@ fun DashboardScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Top
             ) {
-                val habitsList by viewModel.habits.collectAsState()
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -85,7 +116,7 @@ fun DashboardScreen(
                         color = MaterialTheme.colorScheme.background
                     )
                     IconButton(
-                        onClick = { viewModel.addHabit(HabitUi(0, "Title", "Description", 0)) },
+                        onClick = { onAddHabitClick() },
                         modifier = Modifier.align(Alignment.CenterEnd)
                     ) {
                         Icon(
@@ -96,18 +127,17 @@ fun DashboardScreen(
                     }
                 }
                 LazyColumn(
-                    modifier
-                        .fillMaxSize()
-                        .padding(vertical = 16.dp),
+                    modifier = Modifier
+                        .fillMaxSize(),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
 
                     items(
-                        count = habitsList.size,
-                        key = { index -> habitsList[index].id }
+                        count = habits.size,
+                        key = { index -> habits[index].id }
                     ) { item ->
                         HabitCard(
-                            habit = habitsList[item],
+                            habit = habits[item],
                             onClick = { onItemClick() }
                         )
                     }

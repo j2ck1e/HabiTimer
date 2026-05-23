@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.ksp) apply false
     alias(libs.plugins.dagger.hilt.android) apply false
     alias(libs.plugins.detekt)
+    alias(libs.plugins.serialization) apply false
 }
 
 subprojects {

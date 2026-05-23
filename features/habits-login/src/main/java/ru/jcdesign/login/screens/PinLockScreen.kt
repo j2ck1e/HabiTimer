@@ -36,7 +36,6 @@ import androidx.compose.ui.unit.dp
 import ru.jcdesign.login.PinScreenState
 
 
-
 @Preview
 @Composable
 private fun PinLockScreenPreview() {
@@ -66,7 +65,7 @@ fun PinLockScreen(
         is PinScreenState.Setup -> "Create PIN"
         is PinScreenState.Confirm, is PinScreenState.Mismatch -> "Confirm PIN"
         is PinScreenState.Enter, is PinScreenState.WrongPin -> "Enter PIN"
-        is PinScreenState.Success -> "Success!"
+        is PinScreenState.Success -> ""
     }
 
     val errorMessage = when (state) {

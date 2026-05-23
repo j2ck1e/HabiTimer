@@ -20,7 +20,6 @@ class PinViewModel @Inject constructor(
         get() = _state
 
     private val _events = Channel<PinEvent>(Channel.BUFFERED)
-    val events: Flow<PinEvent> = _events.receiveAsFlow()
 
     private var firstPin: String? = null
 

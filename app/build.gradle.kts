@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
     alias(libs.plugins.dagger.hilt.android)
+    alias(libs.plugins.serialization)
 }
 
 android {
@@ -58,6 +59,10 @@ dependencies {
     ksp(libs.dagger.hilt.compiler)
 
     implementation(libs.androidx.security)
+
+    implementation(libs.navigation.compose)
+
+    implementation(libs.kotlinx.json.serialization)
 
     implementation(project(":core:ui"))
     implementation(project(":features:habits-login"))
