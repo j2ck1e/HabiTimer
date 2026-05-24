@@ -1,4 +1,4 @@
-package ru.jcdesign.login.screens
+package ru.jcdesign.habits.login.screens
 
 import android.util.Log
 import androidx.compose.runtime.Composable
@@ -7,9 +7,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.viewmodel.compose.viewModel
-import ru.jcdesign.login.PinScreenState
-import ru.jcdesign.login.PinViewModel
+import ru.jcdesign.habits.login.PinScreenState
+import ru.jcdesign.habits.login.PinViewModel
 
 private val TAG = "Pin"
 

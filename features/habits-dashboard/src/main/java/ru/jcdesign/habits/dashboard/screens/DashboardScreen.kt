@@ -41,25 +41,36 @@ private fun DashboardScreenPreview() {
     HabiTimerTheme {
         DashboardContent(
             habits = listOf(
-                HabitUi(1, "Зарядка", "Каждое утро", System.currentTimeMillis() - 5 * 24 * 60 * 60 * 1000L,),
-                HabitUi(2, "Чтение", "30 мин", System.currentTimeMillis() - 5 * 24 * 60 * 60 * 1000L,),
+                HabitUi(
+                    1,
+                    "Зарядка",
+                    "Каждое утро",
+                    System.currentTimeMillis() - 5 * 24 * 60 * 60 * 1000L,
+                ),
+                HabitUi(
+                    2,
+                    "Чтение",
+                    "30 мин",
+                    System.currentTimeMillis() - 5 * 24 * 60 * 60 * 1000L,
+                ),
             ),
             onAddHabitClick = { },
             onItemClick = { },
         )
     }
 }
+
 @Composable
 fun DashboardScreen(
     modifier: Modifier = Modifier,
     viewModel: DashboardViewModel = hiltViewModel(),
-    onAddHabitClick: () -> Unit = { },
-    onItemClick: () -> Unit = { },
+    onAddHabitClick: () -> Unit,
+    onItemClick: (Long) -> Unit,
 ) {
     val habitsList by viewModel.habits.collectAsState()
     DashboardContent(
         habits = habitsList,
-        onAddHabitClick = { viewModel.addHabit(HabitUi(0, "Title", "Description", System.currentTimeMillis() - 5 * 24 * 60 * 60 * 1000L)) },
+        onAddHabitClick = onAddHabitClick,
         onItemClick = onItemClick,
         modifier = modifier,
     )
@@ -69,7 +80,7 @@ fun DashboardScreen(
 private fun DashboardContent(
     habits: List<HabitUi>,
     onAddHabitClick: () -> Unit,
-    onItemClick: () -> Unit,
+    onItemClick: (Long) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -116,7 +127,9 @@ private fun DashboardContent(
                         color = MaterialTheme.colorScheme.background
                     )
                     IconButton(
-                        onClick = { onAddHabitClick() },
+                        onClick = {
+                            onAddHabitClick()
+                                                    },
                         modifier = Modifier.align(Alignment.CenterEnd)
                     ) {
                         Icon(
@@ -138,7 +151,7 @@ private fun DashboardContent(
                     ) { item ->
                         HabitCard(
                             habit = habits[item],
-                            onClick = { onItemClick() }
+                            onClick = { onItemClick(habits[item].id) }
                         )
                     }
                 }

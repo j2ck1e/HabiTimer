@@ -1,4 +1,4 @@
-package ru.jcdesign.habits.dashboard
+package ru.jcdesign.habits.form
 
 import ru.jcdesign.habits.HabitsRepository
 import javax.inject.Inject

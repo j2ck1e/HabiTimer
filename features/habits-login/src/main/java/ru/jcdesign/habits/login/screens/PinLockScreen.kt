@@ -1,4 +1,4 @@
-package ru.jcdesign.login.screens
+package ru.jcdesign.habits.login.screens
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -33,7 +33,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import ru.jcdesign.login.PinScreenState
+import ru.jcdesign.habits.login.PinScreenState
 
 
 @Preview

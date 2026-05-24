@@ -47,7 +47,7 @@ fun HabitCardPreview() {
 @Composable
 internal fun HabitCard(
     habit: HabitUi,
-    onClick: () -> Unit = {}
+    onClick: () -> Unit
 ) {
     val days = remember(habit.startTimeMillis) { habit.elapsedTime().days }
 

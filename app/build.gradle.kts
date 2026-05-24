@@ -67,6 +67,7 @@ dependencies {
     implementation(project(":core:ui"))
     implementation(project(":features:habits-login"))
     implementation(project(":features:habits-dashboard"))
+    implementation(project(":features:habits-form"))
     implementation(project(":data:habits"))
     implementation(project(":data:security"))
     implementation(project(":database"))

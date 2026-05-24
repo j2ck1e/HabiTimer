@@ -1,4 +1,4 @@
-package ru.jcdesign.login
+package ru.jcdesign.habits.login
 
 sealed interface PinEvent {
 

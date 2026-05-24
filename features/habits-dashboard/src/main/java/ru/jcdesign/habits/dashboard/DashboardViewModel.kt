@@ -13,20 +13,13 @@ import kotlinx.coroutines.launch
 @HiltViewModel
 class DashboardViewModel @Inject constructor(
     getAllHabitsUseCase: Provider<GetAllHabitsUseCase>,
-    private val addHabitUseCase: AddHabitUseCase,
     private val removeHabitUseCase: RemoveHabitUseCase,
-    private val cleanHabitsUseCase: CleanHabitsUseCase
-
-) : ViewModel() {
+    private val cleanHabitsUseCase: CleanHabitsUseCase,
+    ) : ViewModel() {
 
     val habits: StateFlow<List<HabitUi>> = getAllHabitsUseCase.get().invoke()
         .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 
-    fun addHabit(habit: HabitUi) {
-        viewModelScope.launch {
-            addHabitUseCase(habit)
-        }
-    }
 
     fun removeHabit(habit: HabitUi) {
         viewModelScope.launch {

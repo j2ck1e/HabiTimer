@@ -1,13 +1,11 @@
-package ru.jcdesign.login
+package ru.jcdesign.habits.login
 
 import androidx.lifecycle.ViewModel
 import ru.jcdesign.security.PinRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.receiveAsFlow
 import javax.inject.Inject
 
 @HiltViewModel
