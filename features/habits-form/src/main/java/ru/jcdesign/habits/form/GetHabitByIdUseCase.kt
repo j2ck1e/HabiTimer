@@ -1,7 +1,8 @@
 package ru.jcdesign.habits.form
 
+import ru.jcdesign.habits.common.HabitUi
+import ru.jcdesign.habits.common.toHabitUi
 import ru.jcdesign.habits.HabitsRepository
-import ru.jcdesign.habits.model.Habit
 import javax.inject.Inject
 
 class GetHabitByIdUseCase @Inject constructor(

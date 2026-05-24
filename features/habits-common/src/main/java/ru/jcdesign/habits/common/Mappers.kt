@@ -1,8 +1,7 @@
-package ru.jcdesign.habits.dashboard
+package ru.jcdesign.habits.common
 
 import ru.jcdesign.habits.model.Habit
-
-internal fun Habit.toHabitUi(): HabitUi {
+fun Habit.toHabitUi(): HabitUi {
     return HabitUi(
         id = id,
         title = title,
@@ -10,17 +9,16 @@ internal fun Habit.toHabitUi(): HabitUi {
         startTimeMillis = startTimeMillis
     )
 }
-
-internal fun HabitUi.toHabit(): Habit {
+fun HabitUi.toHabit(): Habit {
     return Habit(
         id = id,
         title = title,
         description = description,
         startTimeMillis = startTimeMillis
     )
-}
 
-internal fun HabitUi.elapsedTime(): ElapsedTimeUi {
+}
+fun HabitUi.elapsedTime(): ElapsedTimeUi {
     val millis = maxOf(System.currentTimeMillis() - startTimeMillis, 0L)
     val totalSeconds = millis / 1000
     return ElapsedTimeUi(

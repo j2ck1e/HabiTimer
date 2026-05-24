@@ -12,7 +12,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.navigation.compose.hiltViewModel
 import ru.jcdesign.habitimer.ui.theme.HabiTimerTheme
 import ru.jcdesign.habits.form.HabitFormViewModel
-import ru.jcdesign.habits.form.HabitUi
+import ru.jcdesign.habits.common.HabitUi
 
 @Preview
 @Composable

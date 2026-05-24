@@ -30,10 +30,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import ru.jcdesign.habits.common.HabitUi
 import ru.jcdesign.habitimer.ui.theme.HabiTimerTheme
 import ru.jcdesign.habitimer.ui.theme.Typography
 import ru.jcdesign.habits.dashboard.DashboardViewModel
-import ru.jcdesign.habits.dashboard.HabitUi
 
 @Preview
 @Composable

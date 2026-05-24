@@ -1,6 +1,5 @@
 package ru.jcdesign.habits.form.screens
 
-import android.widget.Button
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Button
@@ -12,8 +11,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.navigation.compose.hiltViewModel
 import ru.jcdesign.habitimer.ui.theme.HabiTimerTheme
 import ru.jcdesign.habits.form.HabitFormViewModel
-import ru.jcdesign.habits.form.HabitUi
-import ru.jcdesign.habits.model.Habit
+import ru.jcdesign.habits.common.HabitUi
 
 @Preview
 @Composable

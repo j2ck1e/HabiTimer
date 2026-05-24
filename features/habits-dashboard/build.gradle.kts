@@ -56,6 +56,7 @@ dependencies {
     debugImplementation(libs.androidx.compose.material.icons.core)
 
     implementation(libs.kotlinx.coroutines.android)
+    implementation(project(":features:habits-common"))
     implementation(project(":data:habits"))
     implementation(project(":core:ui"))
 

@@ -1,4 +1,4 @@
-package ru.jcdesign.habits.form
+package ru.jcdesign.habits.common
 
 data class HabitUi(
     val id: Long,

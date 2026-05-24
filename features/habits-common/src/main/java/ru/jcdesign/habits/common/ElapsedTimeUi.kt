@@ -1,4 +1,4 @@
-package ru.jcdesign.habits.dashboard
+package ru.jcdesign.habits.common
 
 data class ElapsedTimeUi(
     val days: Int,

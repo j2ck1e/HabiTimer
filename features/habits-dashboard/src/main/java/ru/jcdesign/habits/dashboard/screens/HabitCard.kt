@@ -23,10 +23,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import ru.jcdesign.habits.common.HabitUi
+import ru.jcdesign.habits.common.elapsedTime
 import ru.jcdesign.habitimer.ui.theme.HabiTimerTheme
 import ru.jcdesign.habitimer.ui.theme.Typography
-import ru.jcdesign.habits.dashboard.HabitUi
-import ru.jcdesign.habits.dashboard.elapsedTime
 
 @Preview
 @Composable
