@@ -1,14 +1,15 @@
 package ru.jcdesign.habitimer
 
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -30,50 +31,120 @@ class MainActivity : ComponentActivity() {
         setContent {
             HabiTimerTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    val navController = rememberNavController()
-                    NavHost(navController = navController, startDestination = Screens.PinScreen) {
-                        composable<Screens.PinScreen> {
-                            SetPinScreen(
-                                modifier = Modifier.padding(innerPadding),
-                                onNavigateToDashboard = {
-                                    navController.navigate(Screens.DashBoardScreen) {
-                                        popUpTo(Screens.PinScreen) {
-                                            inclusive = true
-                                        }
-                                    }
-                                })
-                        }
-                        composable<Screens.DashBoardScreen> {
-                            DashboardScreen(
-                                modifier = Modifier.padding(innerPadding),
-                                onAddHabitClick = {
-                                    Log.i("TAG", "onAddHabitClick()")
-                                    navController.navigate(Screens.AddHabitScreen)
-                                },
-                                onItemClick = {
-                                    Log.i("TAG", "onItemClick($it)")
-                                    navController.navigate(Screens.HabitDetailsScreen(it))
-                                }
-                            )
-                        }
-                        composable<Screens.AddHabitScreen> {
-                            HabitFormScreen(
-                                modifier = Modifier.padding(innerPadding)
-                            )
-                        }
-                        composable<Screens.HabitDetailsScreen> {
-                            val data = it.toRoute<Screens.HabitDetailsScreen>()
-                            DetailHabitScreen(
-                                habitId = data.habitId,
-                                onEditButtonClick = {
-                                    Log.i("TAG", "onEditButtonClick()")
-                                    navController.navigate(Screens.EditHabitScreen(habitId = data.habitId))
-                                }
-                            )
-                        }
-                    }
+                    HabitsNavHost(modifier = Modifier.padding(innerPadding))
                 }
             }
         }
     }
+}
+
+@Composable
+private fun HabitsNavHost(modifier: Modifier = Modifier) {
+    val navController = rememberNavController()
+    NavHost(navController = navController, startDestination = Screens.PinScreen) {
+        composable<Screens.PinScreen> {
+            NavPinScreen(navController = navController, modifier = modifier)
+        }
+        composable<Screens.DashBoardScreen> {
+            NavDashboardScreen(navController = navController, modifier = modifier)
+        }
+        composable<Screens.AddHabitScreen> {
+            NavAddHabitScreen(navController = navController, modifier = modifier)
+        }
+        composable<Screens.HabitDetailsScreen> { entry ->
+            val data = entry.toRoute<Screens.HabitDetailsScreen>()
+            NavHabitDetailsScreen(
+                navController = navController,
+                habitId = data.habitId,
+                modifier = modifier,
+            )
+        }
+        composable<Screens.EditHabitScreen> { entry ->
+            val data = entry.toRoute<Screens.EditHabitScreen>()
+            NavEditHabitScreen(
+                navController = navController,
+                habitId = data.habitId,
+                modifier = modifier,
+            )
+        }
+    }
+}
+
+@Composable
+private fun NavPinScreen(
+    navController: NavHostController,
+    modifier: Modifier = Modifier,
+) {
+    SetPinScreen(
+        modifier = modifier,
+        onNavigateToDashboard = {
+            navController.navigate(Screens.DashBoardScreen) {
+                popUpTo(Screens.PinScreen) {
+                    inclusive = true
+                }
+            }
+        },
+    )
+}
+
+@Composable
+private fun NavDashboardScreen(
+    navController: NavHostController,
+    modifier: Modifier = Modifier,
+) {
+    DashboardScreen(
+        modifier = modifier,
+        onAddHabitClick = {
+            navController.navigate(Screens.AddHabitScreen)
+        },
+        onItemClick = { habitId ->
+            navController.navigate(Screens.HabitDetailsScreen(habitId))
+        },
+    )
+}
+
+@Composable
+private fun NavAddHabitScreen(
+    navController: NavHostController,
+    modifier: Modifier = Modifier,
+) {
+    HabitFormScreen(
+        modifier = modifier,
+        onSaved = {
+            navController.popBackStack()
+        },
+    )
+}
+
+@Composable
+private fun NavHabitDetailsScreen(
+    navController: NavHostController,
+    habitId: Long,
+    modifier: Modifier = Modifier,
+) {
+    DetailHabitScreen(
+        habitId = habitId,
+        modifier = modifier,
+        onEditButtonClick = {
+            navController.navigate(Screens.EditHabitScreen(habitId = habitId))
+        },
+        onRemoved = {
+            navController.popBackStack()
+        },
+    )
+}
+
+@Composable
+private fun NavEditHabitScreen(
+    navController: NavHostController,
+    habitId: Long,
+    modifier: Modifier = Modifier,
+) {
+    HabitFormScreen(
+        habitId = habitId,
+        modifier = modifier,
+        onSaved = {
+            navController.popBackStack()
+        },
+    )
 }

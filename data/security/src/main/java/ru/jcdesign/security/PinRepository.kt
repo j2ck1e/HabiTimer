@@ -20,8 +20,14 @@ class PinRepository @Inject constructor(
     }
 
     fun verifyPin(pin: String): Boolean {
-        val storedHash = storage.get(KEY_PIN_HASH) ?: return false
-        val storedSalt = storage.get(KEY_PIN_SALT) ?: return false
+        val storedHash = storage.get(KEY_PIN_HASH)
+        val storedSalt = storage.get(KEY_PIN_SALT)
+        if (storedHash == null || storedSalt == null) {
+            if (storage.contains(KEY_PIN_HASH) || storage.contains(KEY_PIN_SALT)) {
+                clearPin()
+            }
+            return false
+        }
         val inputHash = hashWithSalt(pin, Base64.decode(storedSalt, Base64.NO_WRAP))
         return inputHash.contentEquals(Base64.decode(storedHash, Base64.NO_WRAP))
     }

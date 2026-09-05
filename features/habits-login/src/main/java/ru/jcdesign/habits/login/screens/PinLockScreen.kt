@@ -15,8 +15,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -31,22 +29,26 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import ru.jcdesign.habits.login.PinScreenState
+import ru.jcdesign.login.R
+import ru.jcdesign.habitimer.ui.theme.HabiTimerTheme
 
+private const val DISABLED_ALPHA = 0.4f
 
 @Preview
 @Composable
 private fun PinLockScreenPreview() {
-    MaterialTheme {
+    HabiTimerTheme {
         PinLockScreen(
             state = PinScreenState.Setup,
             onPinCompleted = {},
         )
     }
 }
-
 
 @Composable
 fun PinLockScreen(
@@ -60,17 +62,19 @@ fun PinLockScreen(
     LaunchedEffect(state) {
         pin = ""
     }
-    val title = when (state) {
 
-        is PinScreenState.Setup -> "Create PIN"
-        is PinScreenState.Confirm, is PinScreenState.Mismatch -> "Confirm PIN"
-        is PinScreenState.Enter, is PinScreenState.WrongPin -> "Enter PIN"
+    val title = when (state) {
+        is PinScreenState.Setup -> stringResource(R.string.pin_title_create)
+        is PinScreenState.Confirm, is PinScreenState.Mismatch -> stringResource(R.string.pin_title_confirm)
+        is PinScreenState.Enter, is PinScreenState.WrongPin, is PinScreenState.Locked ->
+            stringResource(R.string.pin_title_enter)
         is PinScreenState.Success -> ""
     }
 
     val errorMessage = when (state) {
-        is PinScreenState.WrongPin -> state.message
-        is PinScreenState.Mismatch -> state.message
+        is PinScreenState.WrongPin -> stringResource(R.string.pin_error_wrong)
+        is PinScreenState.Mismatch -> stringResource(R.string.pin_error_mismatch)
+        is PinScreenState.Locked -> stringResource(R.string.pin_error_locked, state.secondsLeft)
         else -> null
     }
 
@@ -83,19 +87,10 @@ fun PinLockScreen(
         verticalArrangement = Arrangement.Center,
     ) {
 
-        Text(
-            text = title,
-            style = MaterialTheme.typography.headlineSmall,
+        PinHeader(
+            title = title,
+            errorMessage = errorMessage,
         )
-
-        if (errorMessage != null) {
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = errorMessage,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.error,
-            )
-        }
 
         Spacer(Modifier.height(40.dp))
 
@@ -107,6 +102,7 @@ fun PinLockScreen(
         Spacer(Modifier.height(48.dp))
 
         PinPad(
+            enabled = state !is PinScreenState.Locked,
             onNumberClick = { number ->
                 if (pin.length < pinLength) {
                     pin += number
@@ -119,6 +115,26 @@ fun PinLockScreen(
             onDeleteClick = {
                 pin = pin.dropLast(1)
             },
+        )
+    }
+}
+
+@Composable
+private fun PinHeader(
+    title: String,
+    errorMessage: String?,
+) {
+    Text(
+        text = title,
+        style = MaterialTheme.typography.headlineSmall,
+    )
+
+    if (errorMessage != null) {
+        Spacer(Modifier.height(8.dp))
+        Text(
+            text = errorMessage,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.error,
         )
     }
 }
@@ -153,6 +169,7 @@ private fun PinDots(
 
 @Composable
 private fun PinPad(
+    enabled: Boolean,
     onNumberClick: (String) -> Unit,
     onDeleteClick: () -> Unit,
 ) {
@@ -168,7 +185,7 @@ private fun PinPad(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
 
-        buttons.chunked(3).forEach { row ->
+        buttons.chunked(size = 3).forEach { row ->
 
             Row(
                 horizontalArrangement = Arrangement.spacedBy(24.dp),
@@ -178,12 +195,13 @@ private fun PinPad(
 
                     PinButton(
                         value = item,
+                        enabled = enabled,
                         onClick = {
                             when (item) {
                                 "delete" -> onDeleteClick()
                                 else -> onNumberClick(item)
                             }
-                        }
+                        },
                     )
                 }
             }
@@ -194,6 +212,7 @@ private fun PinPad(
 @Composable
 private fun PinButton(
     value: String,
+    enabled: Boolean,
     onClick: () -> Unit,
 ) {
 
@@ -215,10 +234,12 @@ private fun PinButton(
             .graphicsLayer {
                 scaleX = scale
                 scaleY = scale
+                alpha = if (enabled) 1f else DISABLED_ALPHA
             },
         shape = CircleShape,
         tonalElevation = 2.dp,
         onClick = onClick,
+        enabled = enabled,
         color = MaterialTheme.colorScheme.onBackground,
         interactionSource = interactionSource,
     ) {
@@ -231,7 +252,7 @@ private fun PinButton(
 
                 "delete" -> {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        painter = painterResource(R.drawable.ic_backspace),
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.background,
                     )

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="form_screen_title">Новая привычка</string>
+    <string name="form_edit_screen_title">Редактирование</string>
+    <string name="form_title_label">Заголовок</string>
+    <string name="form_description_label">Описание</string>
+    <string name="form_date_label">Дата старта</string>
+    <string name="form_time_label">Время</string>
+    <string name="form_save">Сохранить</string>
+    <string name="dialog_ok">ОК</string>
+    <string name="dialog_cancel">Отмена</string>
+    <string name="detail_edit">Редактировать</string>
+    <string name="detail_delete">Удалить</string>
+    <string name="detail_delete_title">Удалить привычку?</string>
+    <string name="detail_delete_message">Удалить «%1$s»? Действие нельзя отменить.</string>
+    <string name="detail_years_format">%1$d г.</string>
+    <string name="detail_months_format">%1$d мес.</string>
+    <string name="detail_days_format">%1$d дн.</string>
+</resources>

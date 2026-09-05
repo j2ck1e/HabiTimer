@@ -24,7 +24,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import ru.jcdesign.habits.common.HabitUi
-import ru.jcdesign.habits.common.elapsedTime
+import ru.jcdesign.habits.common.elapsedDays
 import ru.jcdesign.habitimer.ui.theme.HabiTimerTheme
 import ru.jcdesign.habitimer.ui.theme.Typography
 
@@ -49,7 +49,7 @@ internal fun HabitCard(
     habit: HabitUi,
     onClick: () -> Unit
 ) {
-    val days = remember(habit.startTimeMillis) { habit.elapsedTime().days }
+    val days = remember(habit.startTimeMillis) { habit.elapsedDays().toInt() }
 
     Card(
         modifier = Modifier

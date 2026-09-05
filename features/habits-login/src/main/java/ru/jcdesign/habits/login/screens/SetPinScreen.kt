@@ -1,6 +1,5 @@
 package ru.jcdesign.habits.login.screens
 
-import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -10,8 +9,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import ru.jcdesign.habits.login.PinScreenState
 import ru.jcdesign.habits.login.PinViewModel
 
-private val TAG = "Pin"
-
 @Composable
 fun SetPinScreen(
     viewModel: PinViewModel = hiltViewModel(),
@@ -19,12 +16,10 @@ fun SetPinScreen(
     onNavigateToDashboard: () -> Unit = {}
 ) {
     val state by viewModel.state.collectAsState()
-    LaunchedEffect(state) {
-        if (state is PinScreenState.Success) {
-            onNavigateToDashboard()
-        }
+
+    LaunchedEffect(viewModel) {
+        viewModel.events.collect { onNavigateToDashboard() }
     }
-    Log.i(TAG, "SetPinScreen: $state")
 
     PinLockScreen(
         modifier = modifier,
@@ -32,8 +27,7 @@ fun SetPinScreen(
         onPinCompleted = { pin ->
             when (state) {
                 is PinScreenState.Setup -> viewModel.onNewPinEntered(pin)
-                is PinScreenState.Confirm -> viewModel.onPinConfirmed(pin)
-                is PinScreenState.Mismatch -> {
+                is PinScreenState.Confirm, is PinScreenState.Mismatch -> {
                     viewModel.clearError()
                     viewModel.onPinConfirmed(pin)
                 }
@@ -43,7 +37,7 @@ fun SetPinScreen(
                     viewModel.onPinEntered(pin)
                 }
 
-                is PinScreenState.Success -> {}
+                is PinScreenState.Locked, is PinScreenState.Success -> {}
             }
         },
     )

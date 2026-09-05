@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pin_title_create">Create PIN</string>
+    <string name="pin_title_confirm">Confirm PIN</string>
+    <string name="pin_title_enter">Enter PIN</string>
+    <string name="pin_error_mismatch">PIN codes do not match</string>
+    <string name="pin_error_wrong">Wrong PIN</string>
+    <string name="pin_error_locked">Too many attempts. Try again in %1$d s</string>
+</resources>

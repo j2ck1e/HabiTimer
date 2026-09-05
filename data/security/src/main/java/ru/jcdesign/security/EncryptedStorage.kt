@@ -5,6 +5,7 @@ import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
 import androidx.core.content.edit
+import java.security.GeneralSecurityException
 import java.security.KeyStore
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
@@ -48,13 +49,19 @@ class EncryptedStorage(
         return Base64.encodeToString(iv + encrypted, Base64.NO_WRAP)
     }
 
-    fun decrypt(encrypted: String): String {
-        val data = Base64.decode(encrypted, Base64.NO_WRAP)
-        val iv = data.copyOfRange(0, 12)
-        val cipherText = data.copyOfRange(12, data.size)
-        val cipher = Cipher.getInstance(CIPHER_TRANSFORM)
-        cipher.init(Cipher.DECRYPT_MODE, getKey(), GCMParameterSpec(128, iv))
-        return String(cipher.doFinal(cipherText))
+    fun decrypt(encrypted: String): String? {
+        return try {
+            val data = Base64.decode(encrypted, Base64.NO_WRAP)
+            val iv = data.copyOfRange(0, 12)
+            val cipherText = data.copyOfRange(12, data.size)
+            val cipher = Cipher.getInstance(CIPHER_TRANSFORM)
+            cipher.init(Cipher.DECRYPT_MODE, getKey(), GCMParameterSpec(128, iv))
+            String(cipher.doFinal(cipherText))
+        } catch (_: GeneralSecurityException) {
+            null
+        } catch (_: IllegalArgumentException) {
+            null
+        }
     }
 
     fun save(key: String, value: String) = prefs.edit { putString(key, encrypt(value)) }

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="form_screen_title">New habit</string>
+    <string name="form_edit_screen_title">Edit habit</string>
+    <string name="form_title_label">Title</string>
+    <string name="form_description_label">Description</string>
+    <string name="form_date_label">Start date</string>
+    <string name="form_time_label">Time</string>
+    <string name="form_save">Save</string>
+    <string name="dialog_ok">OK</string>
+    <string name="dialog_cancel">Cancel</string>
+    <string name="detail_edit">Edit</string>
+    <string name="detail_delete">Delete</string>
+    <string name="detail_delete_title">Delete habit?</string>
+    <string name="detail_delete_message">Delete \"%1$s\"? This action cannot be undone.</string>
+    <string name="detail_years_format">%1$d y</string>
+    <string name="detail_months_format">%1$d mo</string>
+    <string name="detail_days_format">%1$d d</string>
+</resources>

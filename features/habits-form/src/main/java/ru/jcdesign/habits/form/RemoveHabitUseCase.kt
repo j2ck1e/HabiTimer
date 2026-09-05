@@ -1,0 +1,14 @@
+package ru.jcdesign.habits.form
+
+import ru.jcdesign.habits.common.HabitUi
+import ru.jcdesign.habits.common.toHabit
+import ru.jcdesign.habits.HabitsRepository
+import javax.inject.Inject
+
+class RemoveHabitUseCase @Inject constructor(
+    private val repository: HabitsRepository,
+) {
+    suspend operator fun invoke(habit: HabitUi) {
+        repository.remove(habit.toHabit())
+    }
+}

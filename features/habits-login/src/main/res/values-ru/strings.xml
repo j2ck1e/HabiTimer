@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pin_title_create">Придумайте PIN</string>
+    <string name="pin_title_confirm">Повторите PIN</string>
+    <string name="pin_title_enter">Введите PIN</string>
+    <string name="pin_error_mismatch">PIN-коды не совпадают</string>
+    <string name="pin_error_wrong">Неверный PIN</string>
+    <string name="pin_error_locked">Слишком много попыток. Повторите через %1$d с</string>
+</resources>
