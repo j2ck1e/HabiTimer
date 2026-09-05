@@ -116,7 +116,7 @@ private fun HabitFormContent(
         modifier = modifier
             .fillMaxSize()
             .imePadding()
-            .padding(24.dp),
+            .padding(horizontal = 16.dp, vertical = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
@@ -137,20 +137,20 @@ private fun HabitFormContent(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-        OutlinedTextField(
-            value = form.title,
-            onValueChange = onTitleChange,
-            modifier = Modifier.fillMaxWidth(),
-            label = { Text(stringResource(R.string.form_title_label)) },
-            singleLine = true,
-        )
+            OutlinedTextField(
+                value = form.title,
+                onValueChange = onTitleChange,
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text(stringResource(R.string.form_title_label)) },
+                singleLine = true,
+            )
 
             OutlinedTextField(
                 value = form.description,
                 onValueChange = onDescriptionChange,
                 modifier = Modifier.fillMaxWidth(),
                 label = { Text(stringResource(R.string.form_description_label)) },
-                singleLine = true,
+                maxLines = 3,
             )
 
             StartDateTimeSection(
@@ -189,6 +189,7 @@ private fun StartDateTimeSection(
         )
 
         Row(
+            modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             DateTimeField(
@@ -255,7 +256,10 @@ private fun DateTimeField(
             text = value,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.background,
+            modifier = Modifier.weight(1f),
             maxLines = 1,
+            softWrap = false,
+            textAlign = TextAlign.End,
         )
     }
 }

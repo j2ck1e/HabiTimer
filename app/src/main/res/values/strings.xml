@@ -1,3 +1,13 @@
 <resources>
     <string name="app_name">HabiTimer</string>
+    <string name="about_title">About</string>
+    <string name="about_version">App version: %1$s</string>
+    <string name="about_build">Build: %1$d</string>
+    <string name="about_created_by">Created by: Sergei Manakov</string>
+    <string name="about_features_title">What HabiTimer can do:</string>
+    <string name="about_feature_create">Create habits: give each habit a name and a short description</string>
+    <string name="about_feature_counter">Day counter: every habit shows how many days in a row you have kept it</string>
+    <string name="about_feature_progress">Track progress: all your habits are always at hand on the dashboard</string>
+    <string name="about_feature_edit">Edit anytime: change or delete a habit whenever you want</string>
+    <string name="about_feature_pin">PIN protection: your habits are available only to you</string>
 </resources>

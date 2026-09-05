@@ -17,4 +17,7 @@ sealed interface Screens {
 
     @Serializable
     data class HabitDetailsScreen(val habitId: Long): Screens
+
+    @Serializable
+    object AboutScreen: Screens
 }

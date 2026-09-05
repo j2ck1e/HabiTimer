@@ -15,6 +15,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import dagger.hilt.android.AndroidEntryPoint
+import ru.jcdesign.habitimer.about.AboutScreen
 import ru.jcdesign.habitimer.navigation.Screens
 import ru.jcdesign.habitimer.ui.theme.HabiTimerTheme
 import ru.jcdesign.habits.dashboard.screens.DashboardScreen
@@ -67,6 +68,11 @@ private fun HabitsNavHost(modifier: Modifier = Modifier) {
                 modifier = modifier,
             )
         }
+        composable<Screens.AboutScreen> {
+            AboutScreen(
+                modifier = modifier,
+            )
+        }
     }
 }
 
@@ -99,6 +105,9 @@ private fun NavDashboardScreen(
         },
         onItemClick = { habitId ->
             navController.navigate(Screens.HabitDetailsScreen(habitId))
+        },
+        onAboutClick = {
+            navController.navigate(Screens.AboutScreen)
         },
     )
 }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_title">О приложении</string>
+    <string name="about_version">Версия приложения: %1$s</string>
+    <string name="about_build">Сборка: %1$d</string>
+    <string name="about_created_by">Автор: Sergei Manakov</string>
+    <string name="about_features_title">Что умеет HabiTimer:</string>
+    <string name="about_feature_create">Создавайте привычки: задавайте название и короткое описание</string>
+    <string name="about_feature_counter">Счётчик дней: каждая привычка показывает, сколько дней подряд вы её соблюдаете</string>
+    <string name="about_feature_progress">Следите за прогрессом: все привычки всегда доступны на главном экране</string>
+    <string name="about_feature_edit">Редактируйте в любое время: изменяйте или удаляйте привычки</string>
+    <string name="about_feature_pin">Защита PIN-кодом: доступ к привычкам есть только у вас</string>
+</resources>

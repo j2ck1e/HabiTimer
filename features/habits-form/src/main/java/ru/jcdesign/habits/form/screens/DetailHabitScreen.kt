@@ -155,7 +155,7 @@ private fun DetailBody(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(24.dp),
+            .padding(horizontal = 16.dp, vertical = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
@@ -186,7 +186,7 @@ private fun DeleteButton(
 ) {
     IconButton(
         onClick = onClick,
-        modifier = modifier.padding(top = 8.dp, end = 8.dp),
+        modifier = modifier.padding(top = 16.dp, end = 8.dp),
     ) {
         Icon(
             imageVector = Icons.Outlined.Delete,
@@ -207,6 +207,9 @@ private fun HabitHeader(
         style = MaterialTheme.typography.headlineMedium,
         textAlign = TextAlign.Center,
         modifier = modifier.fillMaxWidth(),
+        maxLines = 1,
+        softWrap = false,
+        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
     )
     if (description.isNotBlank()) {
         Text(
@@ -214,6 +217,8 @@ private fun HabitHeader(
             style = MaterialTheme.typography.bodyLarge,
             textAlign = TextAlign.Center,
             modifier = modifier.fillMaxWidth(),
+            maxLines = 2,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
         )
     }
 }

@@ -82,7 +82,8 @@ fun PinLockScreen(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = 24.dp),
+            .padding(horizontal = 16.dp)
+            .padding(bottom = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
@@ -127,6 +128,8 @@ private fun PinHeader(
     Text(
         text = title,
         style = MaterialTheme.typography.headlineSmall,
+        maxLines = 1,
+        softWrap = false,
     )
 
     if (errorMessage != null) {
@@ -135,6 +138,7 @@ private fun PinHeader(
             text = errorMessage,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.error,
+            maxLines = 2,
         )
     }
 }
