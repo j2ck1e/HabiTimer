@@ -6,6 +6,19 @@ plugins {
     alias(libs.plugins.serialization)
 }
 
+val releaseStoreFile = providers.gradleProperty("habitimer.release.storeFile")
+    .orNull
+    ?: error("Missing habitimer.release.storeFile in Gradle properties")
+val releaseStorePassword = providers.gradleProperty("habitimer.release.storePassword")
+    .orNull
+    ?: error("Missing habitimer.release.storePassword in Gradle properties")
+val releaseKeyAlias = providers.gradleProperty("habitimer.release.keyAlias")
+    .orNull
+    ?: error("Missing habitimer.release.keyAlias in Gradle properties")
+val releaseKeyPassword = providers.gradleProperty("habitimer.release.keyPassword")
+    .orNull
+    ?: error("Missing habitimer.release.keyPassword in Gradle properties")
+
 android {
     namespace = "ru.jcdesign.habitimer"
     compileSdk {
@@ -24,9 +37,19 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        create("release") {
+            storeFile = file(releaseStoreFile)
+            storePassword = releaseStorePassword
+            keyAlias = releaseKeyAlias
+            keyPassword = releaseKeyPassword
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -41,6 +64,7 @@ android {
         compose = true
         buildConfig = true
     }
+
 }
 
 dependencies {

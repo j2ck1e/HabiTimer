@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="dashboard_about">О приложении</string>
     <string name="dashboard_tagline">«Ваши привычки в одно касание»</string>
     <string name="dashboard_app_title">HabiTimer</string>
@@ -7,27 +7,27 @@
     <string name="dashboard_my_habits">Мои привычки</string>
     <string name="dashboard_empty_title">Пока нет привычек</string>
     <string name="dashboard_empty_message">Нажмите + выше, чтобы добавить первую привычку</string>
-    <plurals name="dashboard_elapsed_years">
+    <plurals name="dashboard_elapsed_years" tools:ignore="ImpliedQuantity">
         <item quantity="one">год</item>
         <item quantity="few">года</item>
         <item quantity="many">лет</item>
     </plurals>
-    <plurals name="dashboard_elapsed_months">
+    <plurals name="dashboard_elapsed_months" tools:ignore="ImpliedQuantity">
         <item quantity="one">месяц</item>
         <item quantity="few">месяца</item>
         <item quantity="many">месяцев</item>
     </plurals>
-    <plurals name="dashboard_elapsed_days">
+    <plurals name="dashboard_elapsed_days" tools:ignore="ImpliedQuantity">
         <item quantity="one">день</item>
         <item quantity="few">дня</item>
         <item quantity="many">дней</item>
     </plurals>
-    <plurals name="dashboard_elapsed_hours">
+    <plurals name="dashboard_elapsed_hours" tools:ignore="ImpliedQuantity">
         <item quantity="one">час</item>
         <item quantity="few">часа</item>
         <item quantity="many">часов</item>
     </plurals>
-    <plurals name="dashboard_elapsed_minutes">
+    <plurals name="dashboard_elapsed_minutes" tools:ignore="ImpliedQuantity">
         <item quantity="one">минута</item>
         <item quantity="few">минуты</item>
         <item quantity="many">минут</item>

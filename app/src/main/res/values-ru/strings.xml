@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">HabiTimer</string>
     <string name="about_title">О приложении</string>
     <string name="about_version">Версия приложения: %1$s</string>
     <string name="about_build">Сборка: %1$d</string>

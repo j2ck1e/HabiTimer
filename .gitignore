@@ -1,42 +1,69 @@
-# Gradle files
-.gradle/
-build/
-
-# Local configuration file (sdk path, etc)
-local.properties
-
-# Log/OS Files
-*.log
-
-# Android Studio generated files and folders
-captures/
-.externalNativeBuild/
-.cxx/
-*.aab
+# Built application files
 *.apk
-output-metadata.json
+*.ap_
+*.aab
+*.dex
+*.apks
 
-# IntelliJ
-*.iml
-.idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
+# Generated files
+bin/
+gen/
+out/
+.navigation/
 
-# Keystore files
+# Gradle
+.gradle/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# NDK / CMake
+.cxx/
+.externalNativeBuild/
+
+# Screenshots & captures
+/captures
+
+# Kotlin
+*.kotlin_module
+/.kotlin/
+
+# Signing keys — NEVER commit these
 *.jks
 *.keystore
+
+# IDE
+*.iml
+/.idea/
+/.run/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs & diagnostics
+*.log
+*.hprof
+*.stacktrace
+
+# Misc
+*.swp
+*.swo
+*~
+local.properties
 
 # Google Services (e.g. APIs or Firebase)
 google-services.json
 
-# Android Profiling
-*.hprof
-/.opencode/agents/android-dev.md
-/.opencode/context/naming.md
-/.opencode/context/project-structure.md
-/.opencode/skills/architecture/SKILL.md
-/.opencode/skills/compose/SKILL.md
-/.opencode/skills/coroutines/SKILL.md
-/.opencode/skills/gradle/SKILL.md
-/.opencode/skills/room/SKILL.md
+# AI agents & local tooling — never commit
+/.opencode/
+/.claude/
+/.cursor/
+/.codex/
+/.aider/
+/.continue/
+/.windsurf/
+/AGENTS.md
+/CLAUDE.md
+
+# RuStore upload pack (release binaries, local only)
+/rustore/
