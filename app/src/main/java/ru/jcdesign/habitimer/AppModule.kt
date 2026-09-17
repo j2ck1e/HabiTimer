@@ -3,6 +3,7 @@ package ru.jcdesign.habitimer
 import android.content.Context
 import ru.jcdesign.habits.database.HabitsDatabase
 import ru.jcdesign.security.EncryptedStorage
+import ru.jcdesign.security.PinStorage
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -26,6 +27,9 @@ object AppModule {
         return EncryptedStorage(context)
     }
 
-}
+    @Provides
+    @Singleton
+    fun providePinStorage(storage: EncryptedStorage): PinStorage = storage
 
+}
 

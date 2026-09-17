@@ -50,6 +50,7 @@ Thumbs.db
 *.swo
 *~
 local.properties
+gradle-daemon-jvm.properties
 
 # Google Services (e.g. APIs or Firebase)
 google-services.json
@@ -62,7 +63,8 @@ google-services.json
 /.aider/
 /.continue/
 /.windsurf/
-/AGENTS.md
+AGENTS.md
+.agents/
 /CLAUDE.md
 
 # RuStore upload pack (release binaries, local only)

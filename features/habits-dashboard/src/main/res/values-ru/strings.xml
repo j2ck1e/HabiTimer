@@ -7,6 +7,7 @@
     <string name="dashboard_my_habits">Мои привычки</string>
     <string name="dashboard_empty_title">Пока нет привычек</string>
     <string name="dashboard_empty_message">Нажмите + выше, чтобы добавить первую привычку</string>
+    <string name="dashboard_error">Не удалось загрузить привычки</string>
     <plurals name="dashboard_elapsed_years" tools:ignore="ImpliedQuantity">
         <item quantity="one">год</item>
         <item quantity="few">года</item>

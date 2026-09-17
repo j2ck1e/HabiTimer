@@ -12,9 +12,16 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
+interface PinStorage {
+    fun save(key: String, value: String)
+    fun get(key: String): String?
+    fun remove(key: String)
+    fun contains(key: String): Boolean
+}
+
 class EncryptedStorage(
     context: Context
-) {
+) : PinStorage {
 
     private val prefs = context.getSharedPreferences(PIN_PREFS, Context.MODE_PRIVATE)
     private val keyStore = KeyStore.getInstance(ANDROID_KEY_STORE).apply { load(null) }
@@ -64,10 +71,10 @@ class EncryptedStorage(
         }
     }
 
-    fun save(key: String, value: String) = prefs.edit { putString(key, encrypt(value)) }
-    fun get(key: String): String? = prefs.getString(key, null)?.let { decrypt(it) }
-    fun remove(key: String) = prefs.edit { remove(key) }
-    fun contains(key: String): Boolean = prefs.contains(key)
+    override fun save(key: String, value: String) = prefs.edit { putString(key, encrypt(value)) }
+    override fun get(key: String): String? = prefs.getString(key, null)?.let { decrypt(it) }
+    override fun remove(key: String) = prefs.edit { remove(key) }
+    override fun contains(key: String): Boolean = prefs.contains(key)
 
 
     companion object {

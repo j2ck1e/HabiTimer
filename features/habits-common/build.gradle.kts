@@ -27,4 +27,5 @@ dependencies {
     implementation(libs.androidx.core.ktx)
 
     implementation(project(":data:habits"))
+    testImplementation(libs.junit)
 }

@@ -22,6 +22,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -47,6 +48,7 @@ import ru.jcdesign.habits.common.HabitUi
 import ru.jcdesign.habitimer.ui.theme.HabiTimerTheme
 import ru.jcdesign.habitimer.ui.theme.Typography
 import ru.jcdesign.habits.dashboard.DashboardViewModel
+import ru.jcdesign.habits.dashboard.DashboardUiState
 import ru.jcdesign.habits.dashboard.R
 
 private const val PREVIEW_START_OFFSET_MILLIS = 5 * 24 * 60 * 60 * 1000L
@@ -58,7 +60,7 @@ private val APP_TITLE_MIN_FONT_SIZE = 24.sp
 private fun DashboardScreenPreview() {
     HabiTimerTheme(darkTheme = false) {
         DashboardContent(
-            habits = listOf(
+            state = DashboardUiState.Content(listOf(
                 HabitUi(
                     1,
                     "Зарядка",
@@ -71,7 +73,7 @@ private fun DashboardScreenPreview() {
                     "30 мин",
                     System.currentTimeMillis() - PREVIEW_START_OFFSET_MILLIS,
                 ),
-            ),
+            )),
             onAddHabitClick = { },
             onItemClick = { },
             onAboutClick = { },
@@ -84,7 +86,7 @@ private fun DashboardScreenPreview() {
 private fun DashboardScreenDarkPreview() {
     HabiTimerTheme(darkTheme = true) {
         DashboardContent(
-            habits = listOf(
+            state = DashboardUiState.Content(listOf(
                 HabitUi(
                     1,
                     "Зарядка",
@@ -97,7 +99,7 @@ private fun DashboardScreenDarkPreview() {
                     "30 мин",
                     System.currentTimeMillis() - PREVIEW_START_OFFSET_MILLIS,
                 ),
-            ),
+            )),
             onAddHabitClick = { },
             onItemClick = { },
             onAboutClick = { },
@@ -113,9 +115,9 @@ fun DashboardScreen(
     onItemClick: (Long) -> Unit,
     onAboutClick: () -> Unit = { },
 ) {
-    val habitsList by viewModel.habits.collectAsState()
+    val state by viewModel.state.collectAsState()
     DashboardContent(
-        habits = habitsList,
+        state = state,
         onAddHabitClick = onAddHabitClick,
         onItemClick = onItemClick,
         onAboutClick = onAboutClick,
@@ -125,7 +127,7 @@ fun DashboardScreen(
 
 @Composable
 private fun DashboardContent(
-    habits: List<HabitUi>,
+    state: DashboardUiState,
     onAddHabitClick: () -> Unit,
     onItemClick: (Long) -> Unit,
     onAboutClick: () -> Unit,
@@ -139,7 +141,7 @@ private fun DashboardContent(
     ) {
         DashboardHeader(onAboutClick = onAboutClick)
         HabitsPanel(
-            habits = habits,
+            state = state,
             onAddHabitClick = onAddHabitClick,
             onItemClick = onItemClick,
             modifier = Modifier.weight(1f)
@@ -247,7 +249,7 @@ private fun AutoSizeAppTitle(
 
 @Composable
 private fun HabitsPanel(
-    habits: List<HabitUi>,
+    state: DashboardUiState,
     onAddHabitClick: () -> Unit,
     onItemClick: (Long) -> Unit,
     modifier: Modifier = Modifier,
@@ -273,37 +275,47 @@ private fun HabitsPanel(
                 .padding(top = 20.dp, start = 16.dp, end = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            val habits = (state as? DashboardUiState.Content)?.habitUis.orEmpty()
             HabitsToolbar(
                 onAddHabitClick = onAddHabitClick,
                 contentColor = panelContentColor,
                 habitsCount = habits.size
             )
             Spacer(modifier = Modifier.height(16.dp))
-            if (habits.isEmpty()) {
-                EmptyHabitsPlaceholder(
-                    contentColor = panelContentColor,
-                    modifier = Modifier.weight(1f)
-                )
-            } else {
-                LazyColumn(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f),
-                    contentPadding = PaddingValues(bottom = 24.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+            when (state) {
+                DashboardUiState.Loading -> Box(
+                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    items(
-                        items = habits,
-                        key = { it.id }
-                    ) { habit ->
-                        HabitCard(
-                            habit = habit,
-                            onClick = { onItemClick(habit.id) }
-                        )
+                    CircularProgressIndicator(color = panelContentColor)
+                }
+                DashboardUiState.Error -> ErrorHabitsPlaceholder(panelContentColor, Modifier.weight(1f))
+                DashboardUiState.Empty -> EmptyHabitsPlaceholder(panelContentColor, Modifier.weight(1f))
+                is DashboardUiState.Content -> {
+                    LazyColumn(
+                        modifier = Modifier.fillMaxWidth().weight(1f),
+                        contentPadding = PaddingValues(bottom = 24.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        items(items = habits, key = { it.id }) { habit ->
+                            HabitCard(habit = habit, onClick = { onItemClick(habit.id) })
+                        }
                     }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun ErrorHabitsPlaceholder(contentColor: Color, modifier: Modifier = Modifier) {
+    Box(modifier = modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        Text(
+            text = stringResource(R.string.dashboard_error),
+            color = contentColor,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(24.dp),
+        )
     }
 }
 

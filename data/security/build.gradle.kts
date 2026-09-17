@@ -36,4 +36,5 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.security)
     implementation(libs.jakarta.inject)
+    testImplementation(libs.junit)
 }

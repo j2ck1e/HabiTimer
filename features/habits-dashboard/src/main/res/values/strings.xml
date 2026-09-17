@@ -7,6 +7,7 @@
     <string name="dashboard_my_habits">My habits</string>
     <string name="dashboard_empty_title">No habits yet</string>
     <string name="dashboard_empty_message">Tap + above to start your first habit</string>
+    <string name="dashboard_error">Unable to load habits</string>
     <plurals name="dashboard_elapsed_years">
         <item quantity="one">year</item>
         <item quantity="other">years</item>

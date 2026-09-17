@@ -53,27 +53,20 @@ fun AboutScreen(
     ) {
         AboutHeader()
         Spacer(modifier = Modifier.height(24.dp))
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            AboutFeatureList()
-            Spacer(modifier = Modifier.height(12.dp))
-            Text(
-                modifier = Modifier.padding(top = 8.dp),
-                text = stringResource(R.string.about_version, BuildConfig.VERSION_NAME),
-                style = Typography.bodySmall,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-            Text(
-                modifier = Modifier.padding(top = 4.dp),
-                text = stringResource(R.string.about_build, BuildConfig.VERSION_CODE),
-                style = Typography.bodySmall,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-        }
+        AboutFeatureList()
+        Spacer(modifier = Modifier.height(12.dp))
+        Text(
+            modifier = Modifier.padding(top = 8.dp),
+            text = stringResource(R.string.about_version, BuildConfig.VERSION_NAME),
+            style = Typography.bodySmall,
+            color = MaterialTheme.colorScheme.onBackground
+        )
+        Text(
+            modifier = Modifier.padding(top = 4.dp),
+            text = stringResource(R.string.about_build, BuildConfig.VERSION_CODE),
+            style = Typography.bodySmall,
+            color = MaterialTheme.colorScheme.onBackground
+        )
 
         Text(
             modifier = Modifier
