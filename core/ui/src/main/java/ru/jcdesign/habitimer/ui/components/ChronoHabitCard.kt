@@ -29,6 +29,7 @@ data class ChronoHabitCardModel(
     val dialProgress: Float,
     val dialCenterText: String,
     val isTitlePlaceholder: Boolean = false,
+    val isSelected: Boolean = false,
 )
 
 @Composable
@@ -40,7 +41,10 @@ fun ChronoHabitCard(
     val colors = HabiTimerTheme.colors
     val shape = RoundedCornerShape(HABIT_CARD_CORNER_DP.dp)
     val cardColors = CardDefaults.cardColors(containerColor = colors.surface)
-    val border = BorderStroke(1.dp, colors.border)
+    val border = BorderStroke(
+        width = if (model.isSelected) 1.5.dp else 1.dp,
+        color = if (model.isSelected) colors.accent else colors.border,
+    )
     val elevation = CardDefaults.cardElevation(defaultElevation = if (colors.isDark) 0.dp else 1.dp)
 
     if (onClick != null) {

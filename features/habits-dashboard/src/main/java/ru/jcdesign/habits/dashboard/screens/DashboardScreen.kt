@@ -74,6 +74,12 @@ private const val LEADER_PANE_WEIGHT = 0.4f
 private const val OTHERS_PANE_WEIGHT = 0.6f
 private const val MAX_SINGLE_LEADER_WIDTH_DP = 560
 
+data class DashboardActions(
+    val onAddHabitClick: () -> Unit = {},
+    val onItemClick: (Long) -> Unit = {},
+    val onAboutClick: () -> Unit = {},
+)
+
 @FormFactorPreviews
 @Composable
 private fun DashboardScreenPreview() {
@@ -102,9 +108,7 @@ private fun DashboardScreenPreview() {
                     ),
                 ),
             ),
-            onAddHabitClick = {},
-            onItemClick = {},
-            onAboutClick = {},
+            actions = DashboardActions(),
         )
     }
 }
@@ -115,9 +119,7 @@ private fun DashboardEmptyPreview() {
     HabiTimerTheme {
         DashboardContent(
             state = DashboardUiState.Empty,
-            onAddHabitClick = {},
-            onItemClick = {},
-            onAboutClick = {},
+            actions = DashboardActions(),
         )
     }
 }
@@ -126,16 +128,14 @@ private fun DashboardEmptyPreview() {
 fun DashboardScreen(
     modifier: Modifier = Modifier,
     viewModel: DashboardViewModel = hiltViewModel(),
-    onAddHabitClick: () -> Unit,
-    onItemClick: (Long) -> Unit,
-    onAboutClick: () -> Unit = {},
+    selectedHabitId: Long? = null,
+    actions: DashboardActions = DashboardActions(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     DashboardContent(
         state = state,
-        onAddHabitClick = onAddHabitClick,
-        onItemClick = onItemClick,
-        onAboutClick = onAboutClick,
+        actions = actions,
+        selectedHabitId = selectedHabitId,
         modifier = modifier,
     )
 }
@@ -143,10 +143,9 @@ fun DashboardScreen(
 @Composable
 private fun DashboardContent(
     state: DashboardUiState,
-    onAddHabitClick: () -> Unit,
-    onItemClick: (Long) -> Unit,
-    onAboutClick: () -> Unit,
+    actions: DashboardActions,
     modifier: Modifier = Modifier,
+    selectedHabitId: Long? = null,
 ) {
     val colors = HabiTimerTheme.colors
     val habitsCount = (state as? DashboardUiState.Content)?.habitUis?.size ?: 0
@@ -173,20 +172,23 @@ private fun DashboardContent(
 
         Box(modifier = Modifier.widthIn(max = MAX_DASHBOARD_WIDTH_DP.dp).fillMaxSize()) {
             Column(modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
-                DashboardHeader(onAboutClick = onAboutClick)
+                DashboardHeader(onAboutClick = actions.onAboutClick)
                 DashboardBody(
                     state = state,
-                    nowMillis = nowMillis,
-                    isWide = isWide,
-                    onAddHabitClick = onAddHabitClick,
-                    onItemClick = onItemClick,
+                    layoutState = DashboardLayoutState(
+                        nowMillis = nowMillis,
+                        isWide = isWide,
+                        selectedHabitId = selectedHabitId,
+                    ),
+                    onAddHabitClick = actions.onAddHabitClick,
+                    onItemClick = actions.onItemClick,
                     modifier = Modifier.weight(1f),
                 )
             }
 
             ChronoActionButton(
                 text = stringResource(R.string.dashboard_new_habit),
-                onClick = onAddHabitClick,
+                onClick = actions.onAddHabitClick,
                 modifier = Modifier.align(buttonAlignment).padding(16.dp),
                 leadingIcon = {
                     Icon(
@@ -233,11 +235,24 @@ private fun DashboardHeader(
     }
 }
 
+private data class DashboardLayoutState(
+    val nowMillis: Long,
+    val isWide: Boolean,
+    val selectedHabitId: Long?,
+)
+
+private data class DashboardHabitsGroup(
+    val habitsCount: Int,
+    val leader: HabitUi?,
+    val others: List<HabitUi>,
+    val nowMillis: Long,
+    val selectedHabitId: Long?,
+)
+
 @Composable
 private fun DashboardBody(
     state: DashboardUiState,
-    nowMillis: Long,
-    isWide: Boolean,
+    layoutState: DashboardLayoutState,
     onAddHabitClick: () -> Unit,
     onItemClick: (Long) -> Unit,
     modifier: Modifier = Modifier,
@@ -271,8 +286,7 @@ private fun DashboardBody(
 
         is DashboardUiState.Content -> DashboardHabitsContent(
             habits = state.habitUis,
-            nowMillis = nowMillis,
-            isWide = isWide,
+            layoutState = layoutState,
             onItemClick = onItemClick,
             modifier = modifier,
         )
@@ -282,8 +296,7 @@ private fun DashboardBody(
 @Composable
 private fun DashboardHabitsContent(
     habits: List<HabitUi>,
-    nowMillis: Long,
-    isWide: Boolean,
+    layoutState: DashboardLayoutState,
     onItemClick: (Long) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -291,17 +304,22 @@ private fun DashboardHabitsContent(
     val others = remember(habits, leader) {
         habits.filter { it.id != leader?.id }
     }
+    val group = DashboardHabitsGroup(
+        habitsCount = habits.size,
+        leader = leader,
+        others = others,
+        nowMillis = layoutState.nowMillis,
+        selectedHabitId = layoutState.selectedHabitId,
+    )
 
-    if (isWide && leader != null && others.isNotEmpty()) {
+    if (layoutState.isWide && leader != null && others.isNotEmpty()) {
         DashboardTwoPaneHabits(
-            habitsCount = habits.size,
+            group = group,
             leader = leader,
-            others = others,
-            nowMillis = nowMillis,
             onItemClick = onItemClick,
             modifier = modifier,
         )
-    } else if (isWide && leader != null) {
+    } else if (layoutState.isWide && leader != null) {
         Box(
             modifier = modifier.fillMaxWidth(),
             contentAlignment = Alignment.TopCenter,
@@ -320,17 +338,15 @@ private fun DashboardHabitsContent(
                 )
                 HeroHabitCard(
                     habit = leader,
-                    nowMillis = nowMillis,
+                    nowMillis = layoutState.nowMillis,
+                    isSelected = leader.id == layoutState.selectedHabitId,
                     onClick = { onItemClick(leader.id) },
                 )
             }
         }
     } else {
         DashboardHabitsGrid(
-            habitsCount = habits.size,
-            leader = leader,
-            others = others,
-            nowMillis = nowMillis,
+            group = group,
             onItemClick = onItemClick,
             modifier = modifier,
         )
@@ -339,10 +355,8 @@ private fun DashboardHabitsContent(
 
 @Composable
 private fun DashboardTwoPaneHabits(
-    habitsCount: Int,
+    group: DashboardHabitsGroup,
     leader: HabitUi,
-    others: List<HabitUi>,
-    nowMillis: Long,
     onItemClick: (Long) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -359,12 +373,13 @@ private fun DashboardTwoPaneHabits(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             ChronoMicroLabel(
-                text = stringResource(R.string.dashboard_chrono_active_count, habitsCount),
+                text = stringResource(R.string.dashboard_chrono_active_count, group.habitsCount),
                 color = HabiTimerTheme.colors.accentText,
             )
             HeroHabitCard(
                 habit = leader,
-                nowMillis = nowMillis,
+                nowMillis = group.nowMillis,
+                isSelected = leader.id == group.selectedHabitId,
                 onClick = { onItemClick(leader.id) },
             )
         }
@@ -380,10 +395,11 @@ private fun DashboardTwoPaneHabits(
             item(key = "others_header", span = { GridItemSpan(maxLineSpan) }) {
                 ChronoMicroLabel(text = stringResource(R.string.dashboard_other_habits))
             }
-            items(items = others, key = { it.id }) { habit ->
+            items(items = group.others, key = { it.id }) { habit ->
                 HabitCard(
                     habit = habit,
-                    nowMillis = nowMillis,
+                    nowMillis = group.nowMillis,
+                    isSelected = habit.id == group.selectedHabitId,
                     onClick = { onItemClick(habit.id) },
                 )
             }
@@ -393,10 +409,7 @@ private fun DashboardTwoPaneHabits(
 
 @Composable
 private fun DashboardHabitsGrid(
-    habitsCount: Int,
-    leader: HabitUi?,
-    others: List<HabitUi>,
-    nowMillis: Long,
+    group: DashboardHabitsGroup,
     onItemClick: (Long) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -407,32 +420,35 @@ private fun DashboardHabitsGrid(
         verticalArrangement = Arrangement.spacedBy(12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        val leader = group.leader
         if (leader != null) {
             item(key = "chrono_active_header", span = { GridItemSpan(maxLineSpan) }) {
                 ChronoMicroLabel(
-                    text = stringResource(R.string.dashboard_chrono_active_count, habitsCount),
+                    text = stringResource(R.string.dashboard_chrono_active_count, group.habitsCount),
                     color = HabiTimerTheme.colors.accentText,
                 )
             }
             item(key = "leader_${leader.id}", span = { GridItemSpan(maxLineSpan) }) {
                 HeroHabitCard(
                     habit = leader,
-                    nowMillis = nowMillis,
+                    nowMillis = group.nowMillis,
+                    isSelected = leader.id == group.selectedHabitId,
                     onClick = { onItemClick(leader.id) },
                 )
             }
         }
-        if (others.isNotEmpty()) {
+        if (group.others.isNotEmpty()) {
             item(key = "others_header", span = { GridItemSpan(maxLineSpan) }) {
                 ChronoMicroLabel(
                     text = stringResource(R.string.dashboard_other_habits),
                     modifier = Modifier.padding(top = 8.dp),
                 )
             }
-            items(items = others, key = { it.id }) { habit ->
+            items(items = group.others, key = { it.id }) { habit ->
                 HabitCard(
                     habit = habit,
-                    nowMillis = nowMillis,
+                    nowMillis = group.nowMillis,
+                    isSelected = habit.id == group.selectedHabitId,
                     onClick = { onItemClick(habit.id) },
                 )
             }

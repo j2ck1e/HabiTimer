@@ -85,6 +85,7 @@ internal fun HeroHabitCard(
     nowMillis: Long,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    isSelected: Boolean = false,
 ) {
     val colors = HabiTimerTheme.colors
     val elapsed = remember(habit.startTimeMillis, nowMillis) { habit.elapsedTime(nowMillis) }
@@ -106,7 +107,7 @@ internal fun HeroHabitCard(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(HERO_CARD_CORNER_DP.dp),
         colors = CardDefaults.cardColors(containerColor = colors.surface),
-        border = BorderStroke(1.dp, colors.border),
+        border = BorderStroke(if (isSelected) 1.5.dp else 1.dp, if (isSelected) colors.accent else colors.border),
         elevation = CardDefaults.cardElevation(defaultElevation = if (colors.isDark) 0.dp else 2.dp),
     ) {
         Column(
@@ -183,6 +184,7 @@ internal fun HabitCard(
     nowMillis: Long,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    isSelected: Boolean = false,
 ) {
     val elapsed = remember(habit.startTimeMillis, nowMillis) { habit.elapsedTime(nowMillis) }
     val milestone = remember(habit.startTimeMillis, nowMillis) { habit.milestoneProgress(nowMillis) }
@@ -200,6 +202,7 @@ internal fun HabitCard(
             ),
             dialProgress = milestone.progress,
             dialCenterText = compactCenter,
+            isSelected = isSelected,
         ),
         modifier = modifier,
         onClick = onClick,
