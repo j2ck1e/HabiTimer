@@ -1,69 +1,91 @@
-<!--
-  ~ Copyright (C) 2026 The Android Open Source Project
-  ~
-  ~ Licensed under the Apache License, Version 2.0 (the "License");
-  ~ you may not use this file except in compliance with the License.
-  ~ You may obtain a copy of the License at
-  ~
-  ~      http://www.apache.org/licenses/LICENSE-2.0
-  ~
-  ~ Unless required by applicable law or agreed to in writing, software
-  ~ distributed under the License is distributed on an "AS IS" BASIS,
-  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  ~ See the License for the specific language governing permissions and
-  ~ limitations under the License.
-  -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-  <group android:scaleX="0.9"
-      android:scaleY="0.9"
-      android:translateX="5.4"
-      android:translateY="5.4">
+    <!-- Major active ticks (12, 3, 6, 9 o'clock) -->
     <path
-        android:pathData="M54,54m-36,0a36,36 0,1 1,72 0a36,36 0,1 1,-72 0"
-        android:strokeWidth="4"
         android:fillColor="#00000000"
-        android:strokeColor="#000000"/>
+        android:pathData="M54.00,23.00L54.00,27.20M85.00,54.00L80.80,54.00M54.00,85.00L54.00,80.80M23.00,54.00L27.20,54.00"
+        android:strokeColor="#FFA6784B"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.6" />
+    <!-- Minor active ticks (0..270 deg) -->
     <path
-        android:pathData="M54,18A36,36 0,0 1,81.5 76.5"
-        android:strokeWidth="5"
         android:fillColor="#00000000"
-        android:strokeLineCap="round">
-      <aapt:attr name="android:strokeColor">
-        <gradient
-            android:startX="54"
-            android:startY="76.5"
-            android:endX="89.4"
-            android:endY="18"
-            android:type="linear">
-          <item android:offset="0" android:color="#FF34D399"/>
-          <item android:offset="1" android:color="#FFF59E0B"/>
-        </gradient>
-      </aapt:attr>
+        android:pathData="M62.02,24.06L61.45,26.18M69.50,27.15L68.40,29.06M75.92,32.08L74.36,33.64M80.85,38.50L78.94,39.60M83.94,45.98L81.82,46.55M83.94,62.02L81.82,61.45M80.85,69.50L78.94,68.40M75.92,75.92L74.36,74.36M69.50,80.85L68.40,78.94M62.02,83.94L61.45,81.82M45.98,83.94L46.55,81.82M38.50,80.85L39.60,78.94M32.08,75.92L33.64,74.36M27.15,69.50L29.06,68.40M24.06,62.02L26.18,61.45"
+        android:strokeAlpha="0.6"
+        android:strokeColor="#FFA6784B"
+        android:strokeLineCap="round"
+        android:strokeWidth="0.9" />
+    <!-- Inactive ticks (270..360 deg) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M24.06,45.98L26.18,46.55M27.15,38.50L29.06,39.60M32.08,32.08L33.64,33.64M38.50,27.15L39.60,29.06M45.98,24.06L46.55,26.18"
+        android:strokeAlpha="0.6"
+        android:strokeColor="#FFD1C6B7"
+        android:strokeLineCap="round"
+        android:strokeWidth="0.9" />
+    <!-- Inner dial face -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,54m-24,0a24,24 0,1 1,48 0a24,24 0,1 1,-48 0" />
+    <!-- Dial track -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,54m-24,0a24,24 0,1 1,48 0a24,24 0,1 1,-48 0"
+        android:strokeColor="#FFE8DFD3"
+        android:strokeWidth="3.0" />
+    <!-- 270 deg bronze progress arc -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,30A24,24 0,1 1,30 54"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.0">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endX="30"
+                android:endY="78"
+                android:startX="78"
+                android:startY="30"
+                android:type="linear">
+                <item
+                    android:color="#FFC89B6E"
+                    android:offset="0" />
+                <item
+                    android:color="#FFA6784B"
+                    android:offset="0.55" />
+                <item
+                    android:color="#FF7D562E"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
     </path>
+    <!-- Subtle inner hairline ring -->
     <path
-        android:pathData="M81.5,76.5m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0"
-        android:fillColor="#F59E0B"/>
-    <path
-        android:pathData="M54,18m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0"
-        android:fillColor="#000000"/>
-    <path
-        android:pathData="M54,66C62,60 70,50 70,44C64,50 60,56 54,66Z"
-        android:fillColor="#ffffff"/>
-    <path
-        android:pathData="M54,66C46,60 38,50 38,44C44,50 48,56 54,66Z"
-        android:strokeAlpha="0.5"
-        android:fillColor="#ffffff"
-        android:fillAlpha="0.5"/>
-    <path
-        android:pathData="M54,66L54,44"
-        android:strokeWidth="1.2"
         android:fillColor="#00000000"
-        android:strokeColor="#000000"
-        android:strokeLineCap="round"/>
-  </group>
+        android:pathData="M54,54m-20.5,0a20.5,20.5 0,1 1,41 0a20.5,20.5 0,1 1,-41 0"
+        android:strokeAlpha="0.35"
+        android:strokeColor="#FFD1C6B7"
+        android:strokeWidth="0.7" />
+    <!-- Calligraphic habit checkmark -->
+    <path
+        android:pathData="M40.8,53.2C42.0,52.6 43.4,53.2 44.6,54.6L49.4,60.0C53.6,52.4 59.2,46.4 65.6,42.4C66.4,41.9 67.3,42.6 66.6,43.5C60.6,50.0 55.4,57.4 51.6,65.4C50.9,66.8 48.9,67.0 47.9,65.7C45.4,62.2 43.0,58.4 40.6,54.5C40.2,53.9 40.3,53.4 40.8,53.2Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="67"
+                android:endY="42"
+                android:startX="41"
+                android:startY="67"
+                android:type="linear">
+                <item
+                    android:color="#FF7D562E"
+                    android:offset="0" />
+                <item
+                    android:color="#FF9C724A"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
 </vector>

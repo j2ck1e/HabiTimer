@@ -2,6 +2,7 @@ package ru.jcdesign.habits.login
 
 sealed interface PinScreenState {
 
+    data object Loading : PinScreenState
     data object Setup : PinScreenState
     data object Enter : PinScreenState
     data object Confirm : PinScreenState

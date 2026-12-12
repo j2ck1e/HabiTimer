@@ -20,8 +20,8 @@ class HabitsRepository @Inject constructor(
             }
     }
 
-    suspend fun getById(id: Long): Habit {
-        return database.habitsDao.getById(id).toHabit()
+    suspend fun getById(id: Long): Habit? {
+        return database.habitsDao.getById(id)?.toHabit()
     }
 
     suspend fun insert(habit: Habit) {

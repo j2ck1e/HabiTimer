@@ -20,7 +20,7 @@ interface PinStorage {
 }
 
 class EncryptedStorage(
-    context: Context
+    context: Context,
 ) : PinStorage {
 
     private val prefs = context.getSharedPreferences(PIN_PREFS, Context.MODE_PRIVATE)
@@ -34,12 +34,12 @@ class EncryptedStorage(
             keyGen.init(
                 KeyGenParameterSpec.Builder(
                     alias,
-                    KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT
+                    KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT,
                 ).apply {
                     setBlockModes(KeyProperties.BLOCK_MODE_GCM)
                     setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
                     setKeySize(KEY_SIZE)
-                }.build()
+                }.build(),
             )
             keyGen.generateKey()
         }
@@ -59,10 +59,11 @@ class EncryptedStorage(
     fun decrypt(encrypted: String): String? {
         return try {
             val data = Base64.decode(encrypted, Base64.NO_WRAP)
-            val iv = data.copyOfRange(0, 12)
-            val cipherText = data.copyOfRange(12, data.size)
+            if (data.size <= GCM_IV_LENGTH) return null
+            val iv = data.copyOfRange(0, GCM_IV_LENGTH)
+            val cipherText = data.copyOfRange(GCM_IV_LENGTH, data.size)
             val cipher = Cipher.getInstance(CIPHER_TRANSFORM)
-            cipher.init(Cipher.DECRYPT_MODE, getKey(), GCMParameterSpec(128, iv))
+            cipher.init(Cipher.DECRYPT_MODE, getKey(), GCMParameterSpec(GCM_TAG_LENGTH_BITS, iv))
             String(cipher.doFinal(cipherText))
         } catch (_: GeneralSecurityException) {
             null
@@ -76,12 +77,13 @@ class EncryptedStorage(
     override fun remove(key: String) = prefs.edit { remove(key) }
     override fun contains(key: String): Boolean = prefs.contains(key)
 
-
     companion object {
         private const val PIN_PREFS = "pin_prefs"
         private const val PIN_KEY = "pin_key"
         private const val ANDROID_KEY_STORE = "AndroidKeyStore"
         private const val CIPHER_TRANSFORM = "AES/GCM/NoPadding"
         private const val KEY_SIZE = 256
+        private const val GCM_IV_LENGTH = 12
+        private const val GCM_TAG_LENGTH_BITS = 128
     }
 }

@@ -5,8 +5,8 @@ plugins {
 android {
     namespace = "ru.jcdesign.security"
     compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
+        version = release(37) {
+            minorApiLevel = 2
         }
     }
 
@@ -34,7 +34,6 @@ android {
 
 dependencies {
     implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.security)
     implementation(libs.jakarta.inject)
     testImplementation(libs.junit)
 }

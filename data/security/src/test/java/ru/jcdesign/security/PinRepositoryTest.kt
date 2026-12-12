@@ -1,14 +1,16 @@
 package ru.jcdesign.security
 
-import java.security.MessageDigest
-import java.util.Base64
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.security.MessageDigest
+import java.util.Base64
 
 class PinRepositoryTest {
     private val storage = FakePinStorage()
-    private val repository = PinRepository(storage)
+    private var nowMillis = 100_000L
+    private val repository = PinRepository(storage) { nowMillis }
 
     @Test
     fun saveAndVerifyUsesVersionedPbkdf2Record() {
@@ -17,7 +19,7 @@ class PinRepositoryTest {
         assertTrue(repository.isPinSet())
         assertTrue(repository.verifyPin("1234"))
         assertFalse(repository.verifyPin("4321"))
-        assertTrue(storage.values["key_pin_hash_version"] == "2")
+        assertEquals("2", storage.values["key_pin_hash_version"])
     }
 
     @Test
@@ -31,7 +33,7 @@ class PinRepositoryTest {
         storage.values["key_pin_salt"] = encoder.encodeToString(salt)
 
         assertTrue(repository.verifyPin("1234"))
-        assertTrue(storage.values["key_pin_hash_version"] == "2")
+        assertEquals("2", storage.values["key_pin_hash_version"])
         assertTrue(repository.verifyPin("1234"))
     }
 
@@ -43,6 +45,34 @@ class PinRepositoryTest {
         assertFalse(repository.isPinSet())
         assertFalse(repository.verifyPin("1234"))
         assertTrue(storage.values.isEmpty())
+    }
+
+    @Test
+    fun lockoutPersistsAcrossInstancesAndExpires() {
+        assertEquals(0, repository.recordFailedAttempt(maxAttempts = 3, lockoutSeconds = 30))
+        assertEquals(0, repository.recordFailedAttempt(maxAttempts = 3, lockoutSeconds = 30))
+        assertEquals(30, repository.recordFailedAttempt(maxAttempts = 3, lockoutSeconds = 30))
+
+        val recreatedRepository = PinRepository(storage) { nowMillis }
+        nowMillis += 10_000L
+        assertEquals(20, recreatedRepository.getRemainingLockoutSeconds(maxLockoutSeconds = 30))
+
+        // Backward clock jump cannot extend lockout past maxLockoutSeconds
+        nowMillis -= 60_000L
+        assertEquals(30, recreatedRepository.getRemainingLockoutSeconds(maxLockoutSeconds = 30))
+
+        nowMillis = 130_001L
+        assertEquals(0, recreatedRepository.getRemainingLockoutSeconds(maxLockoutSeconds = 30))
+    }
+
+    @Test
+    fun successfulVerificationClearsFailedAttemptsAndLockout() {
+        repository.savePin("1234")
+        repository.recordFailedAttempt(maxAttempts = 3, lockoutSeconds = 30)
+        repository.recordFailedAttempt(maxAttempts = 3, lockoutSeconds = 30)
+
+        assertTrue(repository.verifyPin("1234"))
+        assertEquals(0, repository.recordFailedAttempt(maxAttempts = 3, lockoutSeconds = 30))
     }
 
     private class FakePinStorage : PinStorage {

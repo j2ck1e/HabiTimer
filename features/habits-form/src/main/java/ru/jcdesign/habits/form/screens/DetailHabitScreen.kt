@@ -1,64 +1,108 @@
 package ru.jcdesign.habits.form.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.delay
+import ru.jcdesign.habitimer.ui.components.ChronoActionButton
+import ru.jcdesign.habitimer.ui.components.ChronoBadgePill
+import ru.jcdesign.habitimer.ui.components.ChronoCircleIconButton
+import ru.jcdesign.habitimer.ui.components.ChronoDetailDial
+import ru.jcdesign.habitimer.ui.components.ChronoMicroLabel
+import ru.jcdesign.habitimer.ui.components.ChronoTopBar
+import ru.jcdesign.habitimer.ui.preview.FormFactorPreviews
+import ru.jcdesign.habitimer.ui.theme.HabiTimerTheme
 import ru.jcdesign.habits.common.ElapsedTimeUi
 import ru.jcdesign.habits.common.HabitUi
+import ru.jcdesign.habits.common.MilestoneProgressUi
+import ru.jcdesign.habits.common.elapsedDays
 import ru.jcdesign.habits.common.elapsedTime
+import ru.jcdesign.habits.common.milestoneProgress
 import ru.jcdesign.habits.form.DetailEvent
+import ru.jcdesign.habits.form.DetailUiState
 import ru.jcdesign.habits.form.DetailViewModel
 import ru.jcdesign.habits.form.R
-import ru.jcdesign.habitimer.ui.theme.HabiTimerTheme
 import java.util.Locale
 
 private const val TICK_MILLIS = 1_000L
+private const val PREVIEW_OFFSET_MILLIS = 42L * 24 * 60 * 60 * 1000L
+private const val DANGER_BORDER_ALPHA = 0.35f
+private const val TWO_PANE_WIDTH_DP = 700
+private const val COMPACT_LANDSCAPE_WIDTH_DP = 600
+private const val COMPACT_LANDSCAPE_HEIGHT_DP = 560
+private const val ULTRA_COMPACT_HEIGHT_DP = 440
+private const val MAX_SINGLE_PANE_WIDTH_DP = 580
+private const val MAX_TWO_PANE_WIDTH_DP = 960
+private const val MAX_ACTION_WIDTH_DP = 480
+private const val DIAL_SIZE_DEFAULT_DP = 248
+private const val DIAL_SIZE_COMPACT_DP = 208
+private const val DIAL_PANE_WEIGHT = 0.46f
+private const val INFO_PANE_WEIGHT = 0.54f
 
-private const val CLOCK_ANCHOR = "88:88:88"
+data class DetailScreenActions(
+    val onBackClick: () -> Unit = {},
+    val onEditClick: () -> Unit = {},
+    val onRemoved: () -> Unit = {},
+)
 
-@Preview
+@FormFactorPreviews
 @Composable
 private fun DetailHabitScreenPreview() {
     HabiTimerTheme {
         DetailHabitContent(
-            habit = HabitUi(
-                id = 1L,
-                title = "Зарядка",
-                description = "Каждое утро",
-                startTimeMillis = System.currentTimeMillis() - 5 * 24 * 60 * 60 * 1000L,
+            state = DetailUiState.Content(
+                HabitUi(
+                    id = 1L,
+                    title = "Без кофеина",
+                    description = "Только травяной чай и чистая вода",
+                    startTimeMillis = System.currentTimeMillis() - PREVIEW_OFFSET_MILLIS,
+                ),
             ),
-            onEditButtonClick = {},
+            actions = DetailScreenActions(),
             onRemoveClick = {},
         )
     }
@@ -69,10 +113,9 @@ fun DetailHabitScreen(
     habitId: Long,
     modifier: Modifier = Modifier,
     viewModel: DetailViewModel = hiltViewModel(),
-    onEditButtonClick: () -> Unit = {},
-    onRemoved: () -> Unit = {},
+    actions: DetailScreenActions = DetailScreenActions(),
 ) {
-    val habit by viewModel.habit.collectAsState()
+    val state by viewModel.state.collectAsStateWithLifecycle()
 
     LaunchedEffect(habitId) {
         viewModel.load(habitId)
@@ -81,57 +124,83 @@ fun DetailHabitScreen(
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
             if (event is DetailEvent.HabitRemoved) {
-                onRemoved()
+                actions.onRemoved()
             }
         }
     }
 
     DetailHabitContent(
-        habit = habit,
-        modifier = modifier,
-        onEditButtonClick = onEditButtonClick,
+        state = state,
+        actions = actions,
         onRemoveClick = viewModel::removeHabit,
+        modifier = modifier,
     )
 }
 
 @Composable
 private fun DetailHabitContent(
-    habit: HabitUi?,
+    state: DetailUiState,
+    actions: DetailScreenActions,
+    onRemoveClick: () -> Unit,
     modifier: Modifier = Modifier,
-    onEditButtonClick: () -> Unit = {},
-    onRemoveClick: () -> Unit = {},
 ) {
+    val colors = HabiTimerTheme.colors
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(colors.background),
+    ) {
+        when (state) {
+            DetailUiState.Loading -> CircularProgressIndicator(
+                color = colors.accent,
+                modifier = Modifier.align(Alignment.Center),
+            )
+
+            DetailUiState.NotFound -> Text(
+                text = stringResource(R.string.detail_not_found),
+                style = MaterialTheme.typography.bodyLarge,
+                color = colors.muted,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .padding(24.dp),
+            )
+
+            is DetailUiState.Content -> DetailHabitLoadedContent(
+                habit = state.habit,
+                actions = actions,
+                onRemoveClick = onRemoveClick,
+            )
+        }
+    }
+}
+
+@Composable
+private fun DetailHabitLoadedContent(
+    habit: HabitUi,
+    actions: DetailScreenActions,
+    onRemoveClick: () -> Unit,
+) {
+    val lifecycleOwner = LocalLifecycleOwner.current
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
-    var showDeleteConfirm by remember { mutableStateOf(false) }
+    var showDeleteConfirm by rememberSaveable { mutableStateOf(false) }
 
-    LaunchedEffect(Unit) {
-        while (true) {
-            delay(TICK_MILLIS)
-            now = System.currentTimeMillis()
+    LaunchedEffect(lifecycleOwner) {
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            while (true) {
+                now = System.currentTimeMillis()
+                delay(TICK_MILLIS)
+            }
         }
     }
 
-    if (habit == null) {
-        Box(
-            modifier = modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center,
-        ) {
-            CircularProgressIndicator()
-        }
-        return
-    }
-
-    Box(modifier = modifier.fillMaxSize()) {
-        DetailBody(
-            habit = habit,
-            elapsed = habit.elapsedTime(now),
-            onEditClick = onEditButtonClick,
-        )
-        DeleteButton(
-            onClick = { showDeleteConfirm = true },
-            modifier = Modifier.align(Alignment.TopEnd),
-        )
-    }
+    DetailLoadedScaffold(
+        habit = habit,
+        nowMillis = now,
+        onBackClick = actions.onBackClick,
+        onEditClick = actions.onEditClick,
+        onDeleteClick = { showDeleteConfirm = true },
+    )
 
     if (showDeleteConfirm) {
         DeleteConfirmDialog(
@@ -146,124 +215,300 @@ private fun DetailHabitContent(
 }
 
 @Composable
-private fun DetailBody(
+private fun DetailLoadedScaffold(
     habit: HabitUi,
+    nowMillis: Long,
+    onBackClick: () -> Unit,
+    onEditClick: () -> Unit,
+    onDeleteClick: () -> Unit,
+) {
+    val elapsed = remember(habit.startTimeMillis, nowMillis) { habit.elapsedTime(nowMillis) }
+    val milestone = remember(habit.startTimeMillis, nowMillis) { habit.milestoneProgress(nowMillis) }
+    val totalDays = remember(habit.startTimeMillis, nowMillis) { habit.elapsedDays(nowMillis).toInt() }
+
+    BoxWithConstraints(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 16.dp, vertical = 16.dp),
+        contentAlignment = Alignment.TopCenter,
+    ) {
+        val useTwoPane = maxWidth >= TWO_PANE_WIDTH_DP.dp ||
+            (maxWidth >= COMPACT_LANDSCAPE_WIDTH_DP.dp && maxHeight < COMPACT_LANDSCAPE_HEIGHT_DP.dp)
+        val dialSize = if (maxHeight < ULTRA_COMPACT_HEIGHT_DP.dp) {
+            DIAL_SIZE_COMPACT_DP.dp
+        } else {
+            DIAL_SIZE_DEFAULT_DP.dp
+        }
+        val containerMaxWidth = if (useTwoPane) MAX_TWO_PANE_WIDTH_DP.dp else MAX_SINGLE_PANE_WIDTH_DP.dp
+
+        Column(
+            modifier = Modifier
+                .widthIn(max = containerMaxWidth)
+                .fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            DetailTopBar(onBackClick = onBackClick, onDeleteClick = onDeleteClick)
+            if (useTwoPane) {
+                DetailTwoPaneBody(
+                    habit = habit,
+                    totalDays = totalDays,
+                    elapsed = elapsed,
+                    milestone = milestone,
+                    dialSize = dialSize,
+                    onEditClick = onEditClick,
+                    modifier = Modifier.weight(1f),
+                )
+            } else {
+                DetailSinglePaneBody(
+                    habit = habit,
+                    totalDays = totalDays,
+                    elapsed = elapsed,
+                    milestone = milestone,
+                    dialSize = dialSize,
+                    onEditClick = onEditClick,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun DetailSinglePaneBody(
+    habit: HabitUi,
+    totalDays: Int,
     elapsed: ElapsedTimeUi,
+    milestone: MilestoneProgressUi,
+    dialSize: Dp,
     onEditClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(horizontal = 16.dp, vertical = 24.dp),
+        modifier = modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        HabitHeader(
-            title = habit.title,
-            description = habit.description,
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(vertical = 16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            DetailHabitHeader(title = habit.title, description = habit.description)
+            Spacer(modifier = Modifier.height(24.dp))
+            DetailDialReadout(
+                totalDays = totalDays,
+                elapsed = elapsed,
+                milestone = milestone,
+                startTimeMillis = habit.startTimeMillis,
+                dialSize = dialSize,
+            )
+            Spacer(modifier = Modifier.height(24.dp))
+            MilestoneCard(milestone = milestone)
+        }
+        val colors = HabiTimerTheme.colors
+        ChronoActionButton(
+            text = stringResource(R.string.detail_edit),
+            onClick = onEditClick,
+            modifier = Modifier.widthIn(max = MAX_ACTION_WIDTH_DP.dp).fillMaxWidth(),
+            leadingIcon = {
+                Icon(
+                    imageVector = Icons.Outlined.Edit,
+                    contentDescription = null,
+                    tint = colors.actionIcon,
+                    modifier = Modifier.size(18.dp),
+                )
+            },
         )
+    }
+}
 
-        Spacer(modifier = Modifier.weight(1f))
-
-        ElapsedView(
-            periodText = elapsedPeriodText(elapsed),
-            timeText = elapsedClockText(elapsed),
-        )
-
-        Spacer(modifier = Modifier.weight(1f))
-
-        OutlinedButton(onClick = onEditClick) {
-            Text(text = stringResource(R.string.detail_edit))
+@Composable
+private fun DetailTwoPaneBody(
+    habit: HabitUi,
+    totalDays: Int,
+    elapsed: ElapsedTimeUi,
+    milestone: MilestoneProgressUi,
+    dialSize: Dp,
+    onEditClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = HabiTimerTheme.colors
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(top = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(28.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier = Modifier
+                .weight(DIAL_PANE_WEIGHT)
+                .verticalScroll(rememberScrollState()),
+            contentAlignment = Alignment.Center,
+        ) {
+            DetailDialReadout(
+                totalDays = totalDays,
+                elapsed = elapsed,
+                milestone = milestone,
+                startTimeMillis = habit.startTimeMillis,
+                dialSize = dialSize,
+            )
+        }
+        Column(
+            modifier = Modifier
+                .weight(INFO_PANE_WEIGHT)
+                .verticalScroll(rememberScrollState())
+                .padding(vertical = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(18.dp),
+        ) {
+            DetailHabitHeader(title = habit.title, description = habit.description)
+            MilestoneCard(milestone = milestone)
+            ChronoActionButton(
+                text = stringResource(R.string.detail_edit),
+                onClick = onEditClick,
+                modifier = Modifier.widthIn(max = MAX_ACTION_WIDTH_DP.dp).fillMaxWidth(),
+                leadingIcon = {
+                    Icon(
+                        imageVector = Icons.Outlined.Edit,
+                        contentDescription = null,
+                        tint = colors.actionIcon,
+                        modifier = Modifier.size(18.dp),
+                    )
+                },
+            )
         }
     }
 }
 
 @Composable
-private fun DeleteButton(
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
+private fun DetailTopBar(
+    onBackClick: () -> Unit,
+    onDeleteClick: () -> Unit,
 ) {
-    IconButton(
-        onClick = onClick,
-        modifier = modifier.padding(top = 16.dp, end = 8.dp),
+    val colors = HabiTimerTheme.colors
+    ChronoTopBar(
+        leadingAction = {
+            ChronoCircleIconButton(onClick = onBackClick) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                    contentDescription = stringResource(R.string.nav_back),
+                    tint = colors.text,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+        },
+        trailingAction = {
+            ChronoCircleIconButton(
+                onClick = onDeleteClick,
+                borderColor = colors.danger.copy(alpha = DANGER_BORDER_ALPHA),
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.Delete,
+                    contentDescription = stringResource(R.string.detail_delete),
+                    tint = colors.danger,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+        },
     ) {
-        Icon(
-            imageVector = Icons.Outlined.Delete,
-            contentDescription = stringResource(R.string.detail_delete),
-            tint = MaterialTheme.colorScheme.error,
+        ChronoMicroLabel(
+            text = stringResource(R.string.detail_chrono_label),
+            textAlign = TextAlign.Center,
         )
     }
 }
 
 @Composable
-private fun HabitHeader(
+private fun DetailHabitHeader(
     title: String,
     description: String,
-    modifier: Modifier = Modifier,
 ) {
+    val colors = HabiTimerTheme.colors
     Text(
         text = title,
         style = MaterialTheme.typography.headlineMedium,
+        color = colors.text,
         textAlign = TextAlign.Center,
-        modifier = modifier.fillMaxWidth(),
-        maxLines = 1,
-        softWrap = false,
-        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.fillMaxWidth(),
     )
     if (description.isNotBlank()) {
+        Spacer(modifier = Modifier.height(6.dp))
         Text(
             text = description,
-            style = MaterialTheme.typography.bodyLarge,
+            style = MaterialTheme.typography.bodyMedium,
+            color = colors.muted,
             textAlign = TextAlign.Center,
-            modifier = modifier.fillMaxWidth(),
-            maxLines = 2,
-            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            maxLines = 4,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.fillMaxWidth(),
         )
     }
 }
 
 @Composable
-private fun ElapsedView(
-    periodText: String,
-    timeText: String,
-    modifier: Modifier = Modifier,
+private fun DetailDialReadout(
+    totalDays: Int,
+    elapsed: ElapsedTimeUi,
+    milestone: MilestoneProgressUi,
+    startTimeMillis: Long,
+    dialSize: Dp,
 ) {
-    Column(
-        modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        if (periodText.isNotEmpty()) {
-            Text(
-                text = periodText,
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onBackground,
+    val colors = HabiTimerTheme.colors
+    val primaryValue = when {
+        totalDays > 0 -> totalDays
+        elapsed.hours > 0 -> elapsed.hours
+        else -> elapsed.minutes
+    }
+    val primaryUnit = when {
+        totalDays > 0 -> pluralStringResource(R.plurals.detail_days_unit, totalDays)
+        elapsed.hours > 0 -> pluralStringResource(R.plurals.detail_hours_unit, elapsed.hours)
+        else -> pluralStringResource(R.plurals.detail_minutes_unit, elapsed.minutes)
+    }
+    val clockText = remember(elapsed) {
+        String.format(Locale.ROOT, "%02d:%02d:%02d", elapsed.hours, elapsed.minutes, elapsed.seconds)
+    }
+
+    ChronoDetailDial(progress = milestone.progress, size = dialSize) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            ChronoMicroLabel(
+                text = stringResource(R.string.detail_streak_label),
+                color = colors.accentText,
             )
-        }
-        Box(contentAlignment = Alignment.Center) {
+            Spacer(modifier = Modifier.height(2.dp))
+            Row(verticalAlignment = Alignment.Bottom) {
+                Text(
+                    text = primaryValue.toString(),
+                    style = MaterialTheme.typography.displayMedium,
+                    color = colors.text,
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = primaryUnit,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = colors.muted,
+                    modifier = Modifier.padding(bottom = 8.dp),
+                )
+            }
+            Spacer(modifier = Modifier.height(6.dp))
+            ChronoBadgePill(text = clockText)
+            Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = CLOCK_ANCHOR,
-                style = MaterialTheme.typography.titleLarge,
-                color = Color.Transparent,
-            )
-            Text(
-                text = timeText,
-                style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.onBackground,
+                text = stringResource(
+                    R.string.detail_started_at,
+                    startTimeMillis.formatStartDate(),
+                    startTimeMillis.formatStartTime(),
+                ),
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.muted,
             )
         }
     }
 }
-
-@Composable
-private fun elapsedPeriodText(elapsed: ElapsedTimeUi): String = buildList {
-    if (elapsed.years > 0) add(stringResource(R.string.detail_years_format, elapsed.years))
-    if (elapsed.months > 0) add(stringResource(R.string.detail_months_format, elapsed.months))
-    if (elapsed.days > 0) add(stringResource(R.string.detail_days_format, elapsed.days))
-}.joinToString(separator = " ")
-
-private fun elapsedClockText(elapsed: ElapsedTimeUi): String =
-    String.format(Locale.ROOT, "%02d:%02d:%02d", elapsed.hours, elapsed.minutes, elapsed.seconds)
 
 @Composable
 private fun DeleteConfirmDialog(
@@ -271,18 +516,22 @@ private fun DeleteConfirmDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val colors = HabiTimerTheme.colors
     AlertDialog(
         onDismissRequest = onDismiss,
+        containerColor = colors.surface,
+        titleContentColor = colors.text,
+        textContentColor = colors.muted,
         title = { Text(stringResource(R.string.detail_delete_title)) },
         text = { Text(stringResource(R.string.detail_delete_message, habitTitle)) },
         confirmButton = {
             TextButton(onClick = onConfirm) {
-                Text(stringResource(R.string.detail_delete))
+                Text(text = stringResource(R.string.detail_delete), color = colors.danger)
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.dialog_cancel))
+                Text(text = stringResource(R.string.dialog_cancel), color = colors.text)
             }
         },
     )

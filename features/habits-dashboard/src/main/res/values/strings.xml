@@ -1,13 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="dashboard_about">About</string>
-    <string name="dashboard_tagline">“Your Habits in an App with just one Tap”</string>
     <string name="dashboard_app_title">HabiTimer</string>
+    <string name="dashboard_chrono_label">Chronograph</string>
+    <string name="dashboard_chrono_active_count">Chronograph • %1$d active</string>
+    <string name="dashboard_leader_badge">Top streak</string>
+    <string name="dashboard_other_habits">Other habits</string>
     <string name="dashboard_add_habit">Add habit</string>
-    <string name="dashboard_my_habits">My habits</string>
+    <string name="dashboard_new_habit">New habit</string>
+    <string name="dashboard_milestone_short">Next goal %1$d d - %2$d%%</string>
+    <string name="dashboard_milestone_to_goal">Next goal %1$d d - %2$d%%</string>
     <string name="dashboard_empty_title">No habits yet</string>
-    <string name="dashboard_empty_message">Tap + above to start your first habit</string>
+    <string name="dashboard_empty_message">Tap “New habit” below to start your first chronograph</string>
     <string name="dashboard_error">Unable to load habits</string>
+    <string name="dashboard_unit_year_short">%1$dy</string>
+    <string name="dashboard_unit_month_short">%1$dmo</string>
+    <string name="dashboard_unit_day_short">%1$dd</string>
+    <string name="dashboard_unit_hour_short">%1$dh</string>
+    <string name="dashboard_unit_minute_short">%1$dm</string>
     <plurals name="dashboard_elapsed_years">
         <item quantity="one">year</item>
         <item quantity="other">years</item>

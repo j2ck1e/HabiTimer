@@ -4,8 +4,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -20,6 +22,7 @@ import ru.jcdesign.habitimer.navigation.Screens
 import ru.jcdesign.habitimer.ui.theme.HabiTimerTheme
 import ru.jcdesign.habits.dashboard.screens.DashboardScreen
 import ru.jcdesign.habits.form.screens.DetailHabitScreen
+import ru.jcdesign.habits.form.screens.DetailScreenActions
 import ru.jcdesign.habits.form.screens.HabitFormScreen
 import ru.jcdesign.habits.login.screens.SetPinScreen
 
@@ -31,8 +34,16 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             HabiTimerTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    HabitsNavHost(modifier = Modifier.padding(innerPadding))
+                Scaffold(
+                    modifier = Modifier.fillMaxSize(),
+                    containerColor = MaterialTheme.colorScheme.background,
+                ) { innerPadding ->
+                    HabitsNavHost(
+                        modifier = Modifier
+                            .padding(innerPadding)
+                            .consumeWindowInsets(innerPadding),
+                        onExitClick = ::finishAndRemoveTask,
+                    )
                 }
             }
         }
@@ -40,11 +51,18 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun HabitsNavHost(modifier: Modifier = Modifier) {
+private fun HabitsNavHost(
+    modifier: Modifier = Modifier,
+    onExitClick: () -> Unit,
+) {
     val navController = rememberNavController()
     NavHost(navController = navController, startDestination = Screens.PinScreen) {
         composable<Screens.PinScreen> {
-            NavPinScreen(navController = navController, modifier = modifier)
+            NavPinScreen(
+                navController = navController,
+                modifier = modifier,
+                onExitClick = onExitClick,
+            )
         }
         composable<Screens.DashBoardScreen> {
             NavDashboardScreen(navController = navController, modifier = modifier)
@@ -71,6 +89,7 @@ private fun HabitsNavHost(modifier: Modifier = Modifier) {
         composable<Screens.AboutScreen> {
             AboutScreen(
                 modifier = modifier,
+                onBackClick = { navController.popBackStack() },
             )
         }
     }
@@ -80,6 +99,7 @@ private fun HabitsNavHost(modifier: Modifier = Modifier) {
 private fun NavPinScreen(
     navController: NavHostController,
     modifier: Modifier = Modifier,
+    onExitClick: () -> Unit,
 ) {
     SetPinScreen(
         modifier = modifier,
@@ -90,6 +110,7 @@ private fun NavPinScreen(
                 }
             }
         },
+        onExitClick = onExitClick,
     )
 }
 
@@ -119,9 +140,8 @@ private fun NavAddHabitScreen(
 ) {
     HabitFormScreen(
         modifier = modifier,
-        onSaved = {
-            navController.popBackStack()
-        },
+        onBackClick = { navController.popBackStack() },
+        onSaved = { navController.popBackStack() },
     )
 }
 
@@ -134,12 +154,11 @@ private fun NavHabitDetailsScreen(
     DetailHabitScreen(
         habitId = habitId,
         modifier = modifier,
-        onEditButtonClick = {
-            navController.navigate(Screens.EditHabitScreen(habitId = habitId))
-        },
-        onRemoved = {
-            navController.popBackStack()
-        },
+        actions = DetailScreenActions(
+            onBackClick = { navController.popBackStack() },
+            onEditClick = { navController.navigate(Screens.EditHabitScreen(habitId = habitId)) },
+            onRemoved = { navController.popBackStack() },
+        ),
     )
 }
 
@@ -152,8 +171,7 @@ private fun NavEditHabitScreen(
     HabitFormScreen(
         habitId = habitId,
         modifier = modifier,
-        onSaved = {
-            navController.popBackStack()
-        },
+        onBackClick = { navController.popBackStack() },
+        onSaved = { navController.popBackStack() },
     )
 }

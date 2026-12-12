@@ -15,7 +15,7 @@ interface HabitsDao {
     fun getAll(): Flow<List<HabitDBO>>
 
     @Query("SELECT * FROM habits WHERE id = :id")
-    suspend fun getById(id: Long): HabitDBO
+    suspend fun getById(id: Long): HabitDBO?
 
     @Insert
     suspend fun insert(habit: HabitDBO)
