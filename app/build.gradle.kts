@@ -1,4 +1,5 @@
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -33,7 +34,7 @@ android {
         minSdk = 28
         targetSdk = 36
         versionCode = 3
-        versionName = "1.2"
+        versionName = "2.0"
         val buildDate = providers.gradleProperty("habitimer.buildDate").orNull
             ?: DateTimeFormatter.ofPattern("MMM dd yyyy", Locale.ENGLISH)
                 .withZone(ZoneOffset.UTC)
@@ -81,6 +82,14 @@ android {
     }
 }
 
+val apkDateProvider = providers.gradleProperty("habitimer.apkDate")
+    .orElse(providers.provider { LocalDate.now().format(DateTimeFormatter.ISO_LOCAL_DATE) })
+val appVersionName = android.defaultConfig.versionName ?: "1.0"
+
+base {
+    archivesName.set(apkDateProvider.map { date -> "HabiTimer-v$appVersionName-$date" })
+}
+
 gradle.taskGraph.whenReady {
     val isReleasePackageTask = allTasks.any { task ->
         task.project == project &&
@@ -113,7 +122,12 @@ dependencies {
     implementation(libs.dagger.hilt.android)
     ksp(libs.dagger.hilt.compiler)
 
-    implementation(libs.navigation.compose)
+    implementation(libs.androidx.navigation3.runtime)
+    implementation(libs.androidx.navigation3.ui)
+    implementation(libs.androidx.lifecycle.viewmodel.navigation3)
+    implementation(libs.androidx.adaptive)
+    implementation(libs.androidx.adaptive.layout)
+    implementation(libs.androidx.adaptive.navigation3)
 
     implementation(libs.kotlinx.json.serialization)
 
@@ -124,4 +138,6 @@ dependencies {
     implementation(project(":data:habits"))
     implementation(project(":data:security"))
     implementation(project(":database"))
+
+    testImplementation(libs.junit)
 }

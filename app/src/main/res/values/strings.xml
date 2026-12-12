@@ -13,4 +13,7 @@
     <string name="about_feature_progress">Track momentum along an automatic goal ladder</string>
     <string name="about_feature_edit">Edit or remove any habit at any time</string>
     <string name="about_feature_pin">Private on-device PIN protection</string>
+    <string name="detail_placeholder_label">Chronograph</string>
+    <string name="detail_placeholder_title">Select a habit</string>
+    <string name="detail_placeholder_message">Choose a habit from the list to view its live counter and milestone ladder, or create a new one.</string>
 </resources>

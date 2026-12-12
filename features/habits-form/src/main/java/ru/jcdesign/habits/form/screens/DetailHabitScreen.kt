@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -39,7 +40,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -79,7 +79,7 @@ private const val MAX_SINGLE_PANE_WIDTH_DP = 580
 private const val MAX_TWO_PANE_WIDTH_DP = 960
 private const val MAX_ACTION_WIDTH_DP = 480
 private const val DIAL_SIZE_DEFAULT_DP = 248
-private const val DIAL_SIZE_COMPACT_DP = 208
+private const val DIAL_SIZE_COMPACT_DP = 192
 private const val DIAL_PANE_WEIGHT = 0.46f
 private const val INFO_PANE_WEIGHT = 0.54f
 
@@ -87,6 +87,7 @@ data class DetailScreenActions(
     val onBackClick: () -> Unit = {},
     val onEditClick: () -> Unit = {},
     val onRemoved: () -> Unit = {},
+    val showBackButton: Boolean = true,
 )
 
 @FormFactorPreviews
@@ -197,8 +198,7 @@ private fun DetailHabitLoadedContent(
     DetailLoadedScaffold(
         habit = habit,
         nowMillis = now,
-        onBackClick = actions.onBackClick,
-        onEditClick = actions.onEditClick,
+        actions = actions,
         onDeleteClick = { showDeleteConfirm = true },
     )
 
@@ -218,8 +218,7 @@ private fun DetailHabitLoadedContent(
 private fun DetailLoadedScaffold(
     habit: HabitUi,
     nowMillis: Long,
-    onBackClick: () -> Unit,
-    onEditClick: () -> Unit,
+    actions: DetailScreenActions,
     onDeleteClick: () -> Unit,
 ) {
     val elapsed = remember(habit.startTimeMillis, nowMillis) { habit.elapsedTime(nowMillis) }
@@ -227,27 +226,28 @@ private fun DetailLoadedScaffold(
     val totalDays = remember(habit.startTimeMillis, nowMillis) { habit.elapsedDays(nowMillis).toInt() }
 
     BoxWithConstraints(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = 16.dp, vertical = 16.dp),
+        modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.TopCenter,
     ) {
+        val isCompactHeight = maxHeight < ULTRA_COMPACT_HEIGHT_DP.dp
         val useTwoPane = maxWidth >= TWO_PANE_WIDTH_DP.dp ||
             (maxWidth >= COMPACT_LANDSCAPE_WIDTH_DP.dp && maxHeight < COMPACT_LANDSCAPE_HEIGHT_DP.dp)
-        val dialSize = if (maxHeight < ULTRA_COMPACT_HEIGHT_DP.dp) {
-            DIAL_SIZE_COMPACT_DP.dp
-        } else {
-            DIAL_SIZE_DEFAULT_DP.dp
-        }
+        val dialSize = if (isCompactHeight) DIAL_SIZE_COMPACT_DP.dp else DIAL_SIZE_DEFAULT_DP.dp
+        val verticalPadding = if (isCompactHeight) 8.dp else 16.dp
         val containerMaxWidth = if (useTwoPane) MAX_TWO_PANE_WIDTH_DP.dp else MAX_SINGLE_PANE_WIDTH_DP.dp
 
         Column(
             modifier = Modifier
+                .padding(horizontal = 16.dp, vertical = verticalPadding)
                 .widthIn(max = containerMaxWidth)
                 .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            DetailTopBar(onBackClick = onBackClick, onDeleteClick = onDeleteClick)
+            DetailTopBar(
+                showBackButton = actions.showBackButton,
+                onBackClick = actions.onBackClick,
+                onDeleteClick = onDeleteClick,
+            )
             if (useTwoPane) {
                 DetailTwoPaneBody(
                     habit = habit,
@@ -255,7 +255,7 @@ private fun DetailLoadedScaffold(
                     elapsed = elapsed,
                     milestone = milestone,
                     dialSize = dialSize,
-                    onEditClick = onEditClick,
+                    onEditClick = actions.onEditClick,
                     modifier = Modifier.weight(1f),
                 )
             } else {
@@ -265,7 +265,7 @@ private fun DetailLoadedScaffold(
                     elapsed = elapsed,
                     milestone = milestone,
                     dialSize = dialSize,
-                    onEditClick = onEditClick,
+                    onEditClick = actions.onEditClick,
                     modifier = Modifier.weight(1f),
                 )
             }
@@ -336,16 +336,12 @@ private fun DetailTwoPaneBody(
 ) {
     val colors = HabiTimerTheme.colors
     Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(top = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(28.dp),
+        modifier = modifier.fillMaxWidth().padding(top = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(24.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            modifier = Modifier
-                .weight(DIAL_PANE_WEIGHT)
-                .verticalScroll(rememberScrollState()),
+            modifier = Modifier.weight(DIAL_PANE_WEIGHT).fillMaxHeight().verticalScroll(rememberScrollState()),
             contentAlignment = Alignment.Center,
         ) {
             DetailDialReadout(
@@ -357,15 +353,23 @@ private fun DetailTwoPaneBody(
             )
         }
         Column(
-            modifier = Modifier
-                .weight(INFO_PANE_WEIGHT)
-                .verticalScroll(rememberScrollState())
-                .padding(vertical = 8.dp),
+            modifier = Modifier.weight(INFO_PANE_WEIGHT).fillMaxHeight(),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(18.dp),
+            verticalArrangement = Arrangement.Center,
         ) {
-            DetailHabitHeader(title = habit.title, description = habit.description)
-            MilestoneCard(milestone = milestone)
+            Column(
+                modifier = Modifier
+                    .weight(1f, fill = false)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .padding(vertical = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                DetailHabitHeader(title = habit.title, description = habit.description)
+                MilestoneCard(milestone = milestone)
+            }
+            Spacer(modifier = Modifier.height(12.dp))
             ChronoActionButton(
                 text = stringResource(R.string.detail_edit),
                 onClick = onEditClick,
@@ -385,20 +389,25 @@ private fun DetailTwoPaneBody(
 
 @Composable
 private fun DetailTopBar(
+    showBackButton: Boolean,
     onBackClick: () -> Unit,
     onDeleteClick: () -> Unit,
 ) {
     val colors = HabiTimerTheme.colors
     ChronoTopBar(
-        leadingAction = {
-            ChronoCircleIconButton(onClick = onBackClick) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                    contentDescription = stringResource(R.string.nav_back),
-                    tint = colors.text,
-                    modifier = Modifier.size(20.dp),
-                )
+        leadingAction = if (showBackButton) {
+            {
+                ChronoCircleIconButton(onClick = onBackClick) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                        contentDescription = stringResource(R.string.nav_back),
+                        tint = colors.text,
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
             }
+        } else {
+            null
         },
         trailingAction = {
             ChronoCircleIconButton(
@@ -427,26 +436,27 @@ private fun DetailHabitHeader(
     description: String,
 ) {
     val colors = HabiTimerTheme.colors
-    Text(
-        text = title,
-        style = MaterialTheme.typography.headlineMedium,
-        color = colors.text,
-        textAlign = TextAlign.Center,
-        maxLines = 2,
-        overflow = TextOverflow.Ellipsis,
+    Column(
         modifier = Modifier.fillMaxWidth(),
-    )
-    if (description.isNotBlank()) {
-        Spacer(modifier = Modifier.height(6.dp))
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
         Text(
-            text = description,
-            style = MaterialTheme.typography.bodyMedium,
-            color = colors.muted,
+            text = title,
+            style = MaterialTheme.typography.headlineMedium,
+            color = colors.text,
             textAlign = TextAlign.Center,
-            maxLines = 4,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.fillMaxWidth(),
         )
+        if (description.isNotBlank()) {
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.muted,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
     }
 }
 
@@ -459,54 +469,53 @@ private fun DetailDialReadout(
     dialSize: Dp,
 ) {
     val colors = HabiTimerTheme.colors
-    val primaryValue = when {
-        totalDays > 0 -> totalDays
-        elapsed.hours > 0 -> elapsed.hours
-        else -> elapsed.minutes
-    }
-    val primaryUnit = when {
-        totalDays > 0 -> pluralStringResource(R.plurals.detail_days_unit, totalDays)
-        elapsed.hours > 0 -> pluralStringResource(R.plurals.detail_hours_unit, elapsed.hours)
-        else -> pluralStringResource(R.plurals.detail_minutes_unit, elapsed.minutes)
+    val (primaryValue, primaryUnit) = when {
+        totalDays > 0 -> totalDays to pluralStringResource(R.plurals.detail_days_unit, totalDays)
+        elapsed.hours > 0 -> elapsed.hours to pluralStringResource(R.plurals.detail_hours_unit, elapsed.hours)
+        else -> elapsed.minutes to pluralStringResource(R.plurals.detail_minutes_unit, elapsed.minutes)
     }
     val clockText = remember(elapsed) {
         String.format(Locale.ROOT, "%02d:%02d:%02d", elapsed.hours, elapsed.minutes, elapsed.seconds)
     }
+    val isCompactDial = dialSize <= DIAL_SIZE_COMPACT_DP.dp
+    val typography = MaterialTheme.typography
+    val valueStyle = if (isCompactDial) typography.displaySmall else typography.displayMedium
+    val startedAtText = stringResource(
+        R.string.detail_started_at,
+        startTimeMillis.formatStartDate(),
+        startTimeMillis.formatStartTime(),
+    )
 
-    ChronoDetailDial(progress = milestone.progress, size = dialSize) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            ChronoMicroLabel(
-                text = stringResource(R.string.detail_streak_label),
-                color = colors.accentText,
-            )
-            Spacer(modifier = Modifier.height(2.dp))
-            Row(verticalAlignment = Alignment.Bottom) {
-                Text(
-                    text = primaryValue.toString(),
-                    style = MaterialTheme.typography.displayMedium,
-                    color = colors.text,
-                )
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(
-                    text = primaryUnit,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = colors.muted,
-                    modifier = Modifier.padding(bottom = 8.dp),
-                )
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        ChronoDetailDial(progress = milestone.progress, size = dialSize) {
+            Column(
+                modifier = Modifier.padding(horizontal = 24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                ChronoMicroLabel(text = stringResource(R.string.detail_streak_label), color = colors.accentText)
+                Spacer(modifier = Modifier.height(2.dp))
+                Row(verticalAlignment = Alignment.Bottom) {
+                    Text(text = primaryValue.toString(), style = valueStyle, color = colors.text, maxLines = 1)
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = primaryUnit,
+                        style = typography.titleMedium,
+                        color = colors.muted,
+                        maxLines = 1,
+                        modifier = Modifier.padding(bottom = if (isCompactDial) 4.dp else 8.dp),
+                    )
+                }
+                Spacer(modifier = Modifier.height(6.dp))
+                ChronoBadgePill(text = clockText)
             }
-            Spacer(modifier = Modifier.height(6.dp))
-            ChronoBadgePill(text = clockText)
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = stringResource(
-                    R.string.detail_started_at,
-                    startTimeMillis.formatStartDate(),
-                    startTimeMillis.formatStartTime(),
-                ),
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.muted,
-            )
         }
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = startedAtText,
+            style = typography.bodySmall,
+            color = colors.muted,
+            textAlign = TextAlign.Center,
+        )
     }
 }
 

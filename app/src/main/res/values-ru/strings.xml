@@ -14,4 +14,7 @@
     <string name="about_feature_progress">Отслеживайте прогресс по шкале целей</string>
     <string name="about_feature_edit">Редактируйте и обновляйте в любой момент</string>
     <string name="about_feature_pin">Приватная защита PIN-кодом на устройстве</string>
+    <string name="detail_placeholder_label">Хронограф</string>
+    <string name="detail_placeholder_title">Выберите привычку</string>
+    <string name="detail_placeholder_message">Нажмите на карточку слева, чтобы открыть живой счётчик и шкалу целей, или создайте новую привычку.</string>
 </resources>
