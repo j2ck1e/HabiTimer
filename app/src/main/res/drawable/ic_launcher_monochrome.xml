@@ -1,0 +1,47 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Major active ticks -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54.00,23.00L54.00,27.20M85.00,54.00L80.80,54.00M54.00,85.00L54.00,80.80M23.00,54.00L27.20,54.00"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.6" />
+    <!-- Minor active ticks -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M62.02,24.06L61.45,26.18M69.50,27.15L68.40,29.06M75.92,32.08L74.36,33.64M80.85,38.50L78.94,39.60M83.94,45.98L81.82,46.55M83.94,62.02L81.82,61.45M80.85,69.50L78.94,68.40M75.92,75.92L74.36,74.36M69.50,80.85L68.40,78.94M62.02,83.94L61.45,81.82M45.98,83.94L46.55,81.82M38.50,80.85L39.60,78.94M32.08,75.92L33.64,74.36M27.15,69.50L29.06,68.40M24.06,62.02L26.18,61.45"
+        android:strokeAlpha="0.6"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeWidth="0.9" />
+    <!-- Inactive ticks -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M24.06,45.98L26.18,46.55M27.15,38.50L29.06,39.60M32.08,32.08L33.64,33.64M38.50,27.15L39.60,29.06M45.98,24.06L46.55,26.18"
+        android:strokeAlpha="0.3"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeWidth="0.9" />
+    <!-- Track ring (25% remaining) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M30,54A24,24 0,0 1,54 30"
+        android:strokeAlpha="0.3"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="3.0" />
+    <!-- 270 deg progress arc -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,30A24,24 0,1 1,30 54"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.0" />
+    <!-- Calligraphic habit checkmark -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M40.8,53.2C42.0,52.6 43.4,53.2 44.6,54.6L49.4,60.0C53.6,52.4 59.2,46.4 65.6,42.4C66.4,41.9 67.3,42.6 66.6,43.5C60.6,50.0 55.4,57.4 51.6,65.4C50.9,66.8 48.9,67.0 47.9,65.7C45.4,62.2 43.0,58.4 40.6,54.5C40.2,53.9 40.3,53.4 40.8,53.2Z" />
+</vector>

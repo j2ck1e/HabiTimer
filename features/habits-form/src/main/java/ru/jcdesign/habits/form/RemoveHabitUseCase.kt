@@ -3,7 +3,7 @@ package ru.jcdesign.habits.form
 import ru.jcdesign.habits.common.HabitUi
 import ru.jcdesign.habits.common.toHabit
 import ru.jcdesign.habits.HabitsRepository
-import javax.inject.Inject
+import jakarta.inject.Inject
 
 class RemoveHabitUseCase @Inject constructor(
     private val repository: HabitsRepository,

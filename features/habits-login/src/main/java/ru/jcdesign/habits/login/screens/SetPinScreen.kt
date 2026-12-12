@@ -2,20 +2,21 @@ package ru.jcdesign.habits.login.screens
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ru.jcdesign.habits.login.PinScreenState
 import ru.jcdesign.habits.login.PinViewModel
 
 @Composable
 fun SetPinScreen(
-    viewModel: PinViewModel = hiltViewModel(),
     modifier: Modifier = Modifier,
-    onNavigateToDashboard: () -> Unit = {}
+    viewModel: PinViewModel = hiltViewModel(),
+    onNavigateToDashboard: () -> Unit = {},
+    onExitClick: () -> Unit = {},
 ) {
-    val state by viewModel.state.collectAsState()
+    val state by viewModel.state.collectAsStateWithLifecycle()
 
     LaunchedEffect(viewModel) {
         viewModel.events.collect { onNavigateToDashboard() }
@@ -37,8 +38,9 @@ fun SetPinScreen(
                     viewModel.onPinEntered(pin)
                 }
 
-                is PinScreenState.Locked, is PinScreenState.Success -> {}
+                is PinScreenState.Loading, is PinScreenState.Locked, is PinScreenState.Success -> Unit
             }
         },
+        onExitClick = onExitClick,
     )
 }

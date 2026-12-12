@@ -1,13 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="dashboard_about">О приложении</string>
-    <string name="dashboard_tagline">«Ваши привычки в одно касание»</string>
     <string name="dashboard_app_title">HabiTimer</string>
+    <string name="dashboard_chrono_label">Хронограф</string>
+    <string name="dashboard_chrono_active_count">Хронограф • %1$d активных</string>
+    <string name="dashboard_leader_badge">Лидер серии</string>
+    <string name="dashboard_other_habits">Остальные привычки</string>
     <string name="dashboard_add_habit">Добавить привычку</string>
-    <string name="dashboard_my_habits">Мои привычки</string>
+    <string name="dashboard_new_habit">Новая привычка</string>
+    <string name="dashboard_milestone_short">Следующая цель %1$d дн - %2$d%%</string>
+    <string name="dashboard_milestone_to_goal">Следующая цель %1$d дн - %2$d%%</string>
     <string name="dashboard_empty_title">Пока нет привычек</string>
-    <string name="dashboard_empty_message">Нажмите + выше, чтобы добавить первую привычку</string>
+    <string name="dashboard_empty_message">Нажмите «Новая привычка» ниже, чтобы запустить первый отсчёт</string>
     <string name="dashboard_error">Не удалось загрузить привычки</string>
+    <string name="dashboard_unit_year_short">%1$dг</string>
+    <string name="dashboard_unit_month_short">%1$dм</string>
+    <string name="dashboard_unit_day_short">%1$dд</string>
+    <string name="dashboard_unit_hour_short">%1$dч</string>
+    <string name="dashboard_unit_minute_short">%1$dмин</string>
     <plurals name="dashboard_elapsed_years" tools:ignore="ImpliedQuantity">
         <item quantity="one">год</item>
         <item quantity="few">года</item>

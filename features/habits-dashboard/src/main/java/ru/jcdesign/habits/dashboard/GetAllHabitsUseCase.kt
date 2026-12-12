@@ -3,7 +3,7 @@ package ru.jcdesign.habits.dashboard
 import ru.jcdesign.habits.HabitsRepository
 import kotlinx.coroutines.flow.map
 import ru.jcdesign.habits.common.toHabitUi
-import javax.inject.Inject
+import jakarta.inject.Inject
 
 class GetAllHabitsUseCase @Inject constructor(
     private val repository: HabitsRepository

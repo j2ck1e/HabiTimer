@@ -1,19 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="nav_back">Back</string>
+    <string name="form_chrono_new">New count</string>
+    <string name="form_chrono_edit">Edit count</string>
     <string name="form_screen_title">New habit</string>
     <string name="form_edit_screen_title">Edit habit</string>
-    <string name="form_title_label">Title</string>
-    <string name="form_description_label">Description</string>
-    <string name="form_date_label">Start date</string>
+    <string name="form_preview_label">Preview</string>
+    <string name="form_preview_placeholder">Habit title</string>
+    <string name="form_preview_goal">Goal %1$d d • %2$d%%</string>
+    <string name="form_preview_days_short">%1$dd</string>
+    <string name="form_preview_hours_short">%1$dh</string>
+    <string name="form_preview_minutes_short">%1$dm</string>
+    <string name="form_title_label">Habit title</string>
+    <string name="form_title_placeholder">e.g. Caffeine free</string>
+    <string name="form_description_label">Note or motivation</string>
+    <string name="form_description_placeholder">Why does this matter to you?</string>
+    <string name="form_start_point_label">Starting point</string>
+    <string name="form_date_label">Date</string>
     <string name="form_time_label">Time</string>
-    <string name="form_save">Save</string>
+    <string name="form_preset_now">Now</string>
+    <string name="form_preset_today">Today 00:00</string>
+    <string name="form_preset_yesterday">Yesterday</string>
+    <string name="form_start_action">Start count</string>
+    <string name="form_save">Save changes</string>
+    <string name="form_future_start_error">Start date and time cannot be in the future.</string>
     <string name="dialog_ok">OK</string>
     <string name="dialog_cancel">Cancel</string>
+    <string name="detail_chrono_label">Chronograph</string>
+    <string name="detail_streak_label">Streak</string>
+    <string name="detail_started_at">Started: %1$s, %2$s</string>
+    <string name="detail_milestones_label">Goals</string>
+    <string name="detail_milestone_target">Goal: %1$d d • %2$d%%</string>
+    <string name="detail_milestone_node">%1$dd</string>
+    <string name="detail_milestone_remaining">%1$d days left to the next goal</string>
     <string name="detail_edit">Edit</string>
     <string name="detail_delete">Delete</string>
     <string name="detail_delete_title">Delete habit?</string>
     <string name="detail_delete_message">Delete \"%1$s\"? This action cannot be undone.</string>
-    <string name="detail_years_format">%1$d y</string>
-    <string name="detail_months_format">%1$d mo</string>
-    <string name="detail_days_format">%1$d d</string>
+    <string name="detail_not_found">Habit not found.</string>
+    <plurals name="detail_days_unit">
+        <item quantity="one">day</item>
+        <item quantity="other">days</item>
+    </plurals>
+    <plurals name="detail_hours_unit">
+        <item quantity="one">hour</item>
+        <item quantity="other">hours</item>
+    </plurals>
+    <plurals name="detail_minutes_unit">
+        <item quantity="one">min</item>
+        <item quantity="other">mins</item>
+    </plurals>
 </resources>

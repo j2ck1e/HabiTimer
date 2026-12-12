@@ -1,19 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="nav_back">Назад</string>
+    <string name="form_chrono_new">Новый отсчёт</string>
+    <string name="form_chrono_edit">Настройка отсчёта</string>
     <string name="form_screen_title">Новая привычка</string>
     <string name="form_edit_screen_title">Редактирование</string>
-    <string name="form_title_label">Заголовок</string>
-    <string name="form_description_label">Описание</string>
-    <string name="form_date_label">Дата старта</string>
+    <string name="form_preview_label">Предпросмотр</string>
+    <string name="form_preview_placeholder">Название привычки</string>
+    <string name="form_preview_goal">Цель %1$d дн • %2$d%%</string>
+    <string name="form_preview_days_short">%1$dд</string>
+    <string name="form_preview_hours_short">%1$dч</string>
+    <string name="form_preview_minutes_short">%1$dмин</string>
+    <string name="form_title_label">Название привычки</string>
+    <string name="form_title_placeholder">Например, Без кофеина</string>
+    <string name="form_description_label">Описание или мотивация</string>
+    <string name="form_description_placeholder">Почему это важно для вас?</string>
+    <string name="form_start_point_label">Точка отсчёта</string>
+    <string name="form_date_label">Дата</string>
     <string name="form_time_label">Время</string>
+    <string name="form_preset_now">Сейчас</string>
+    <string name="form_preset_today">Сегодня 00:00</string>
+    <string name="form_preset_yesterday">Вчера</string>
+    <string name="form_start_action">Запустить отсчёт</string>
     <string name="form_save">Сохранить</string>
+    <string name="form_future_start_error">Дата и время начала не могут быть в будущем.</string>
     <string name="dialog_ok">ОК</string>
     <string name="dialog_cancel">Отмена</string>
+    <string name="detail_chrono_label">Хронограф</string>
+    <string name="detail_streak_label">Серия</string>
+    <string name="detail_started_at">Старт: %1$s, %2$s</string>
+    <string name="detail_milestones_label">Шкала целей</string>
+    <string name="detail_milestone_target">Цель: %1$d дн • %2$d%%</string>
+    <string name="detail_milestone_node">%1$dд</string>
+    <string name="detail_milestone_remaining">До следующей цели осталось %1$d дн</string>
     <string name="detail_edit">Редактировать</string>
     <string name="detail_delete">Удалить</string>
     <string name="detail_delete_title">Удалить привычку?</string>
     <string name="detail_delete_message">Удалить «%1$s»? Действие нельзя отменить.</string>
-    <string name="detail_years_format">%1$d г.</string>
-    <string name="detail_months_format">%1$d мес.</string>
-    <string name="detail_days_format">%1$d дн.</string>
+    <string name="detail_not_found">Привычка не найдена.</string>
+    <plurals name="detail_days_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="one">день</item>
+        <item quantity="few">дня</item>
+        <item quantity="many">дней</item>
+    </plurals>
+    <plurals name="detail_hours_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="one">час</item>
+        <item quantity="few">часа</item>
+        <item quantity="many">часов</item>
+    </plurals>
+    <plurals name="detail_minutes_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="one">мин</item>
+        <item quantity="few">мин</item>
+        <item quantity="many">мин</item>
+    </plurals>
 </resources>

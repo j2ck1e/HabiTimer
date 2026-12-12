@@ -1,3 +1,8 @@
+import java.time.Instant
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -6,24 +11,20 @@ plugins {
     alias(libs.plugins.serialization)
 }
 
-val releaseStoreFile = providers.gradleProperty("habitimer.release.storeFile")
-    .orNull
-    ?: error("Missing habitimer.release.storeFile in Gradle properties")
-val releaseStorePassword = providers.gradleProperty("habitimer.release.storePassword")
-    .orNull
-    ?: error("Missing habitimer.release.storePassword in Gradle properties")
-val releaseKeyAlias = providers.gradleProperty("habitimer.release.keyAlias")
-    .orNull
-    ?: error("Missing habitimer.release.keyAlias in Gradle properties")
-val releaseKeyPassword = providers.gradleProperty("habitimer.release.keyPassword")
-    .orNull
-    ?: error("Missing habitimer.release.keyPassword in Gradle properties")
+val releaseStoreFile = providers.gradleProperty("habitimer.release.storeFile").orNull
+val releaseStorePassword = providers.gradleProperty("habitimer.release.storePassword").orNull
+val releaseKeyAlias = providers.gradleProperty("habitimer.release.keyAlias").orNull
+val releaseKeyPassword = providers.gradleProperty("habitimer.release.keyPassword").orNull
+val hasReleaseSigning = !releaseStoreFile.isNullOrBlank() &&
+    !releaseStorePassword.isNullOrBlank() &&
+    !releaseKeyAlias.isNullOrBlank() &&
+    !releaseKeyPassword.isNullOrBlank()
 
 android {
     namespace = "ru.jcdesign.habitimer"
     compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
+        version = release(37) {
+            minorApiLevel = 2
         }
     }
 
@@ -31,25 +32,39 @@ android {
         applicationId = "ru.jcdesign.habitimer"
         minSdk = 28
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 3
+        versionName = "1.2"
+        val buildDate = providers.gradleProperty("habitimer.buildDate").orNull
+            ?: DateTimeFormatter.ofPattern("MMM dd yyyy", Locale.ENGLISH)
+                .withZone(ZoneOffset.UTC)
+                .format(Instant.now())
+        buildConfigField(
+            "String",
+            "BUILD_DATE",
+            "\"$buildDate\""
+        )
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     signingConfigs {
-        create("release") {
-            storeFile = file(releaseStoreFile)
-            storePassword = releaseStorePassword
-            keyAlias = releaseKeyAlias
-            keyPassword = releaseKeyPassword
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(requireNotNull(releaseStoreFile))
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
         }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -64,7 +79,21 @@ android {
         compose = true
         buildConfig = true
     }
+}
 
+gradle.taskGraph.whenReady {
+    val isReleasePackageTask = allTasks.any { task ->
+        task.project == project &&
+            (task.name.equals("assembleRelease", ignoreCase = true) ||
+                task.name.equals("bundleRelease", ignoreCase = true))
+    }
+    if (isReleasePackageTask && !hasReleaseSigning) {
+        error(
+            "Missing release signing properties: set habitimer.release.storeFile, " +
+                "habitimer.release.storePassword, habitimer.release.keyAlias, and " +
+                "habitimer.release.keyPassword in Gradle properties."
+        )
+    }
 }
 
 dependencies {
@@ -83,8 +112,6 @@ dependencies {
 
     implementation(libs.dagger.hilt.android)
     ksp(libs.dagger.hilt.compiler)
-
-    implementation(libs.androidx.security)
 
     implementation(libs.navigation.compose)
 

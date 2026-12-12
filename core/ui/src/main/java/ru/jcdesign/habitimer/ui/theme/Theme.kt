@@ -1,59 +1,80 @@
 package ru.jcdesign.habitimer.ui.theme
 
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
 
 private val DarkColorScheme = darkColorScheme(
-    background = DarkGrey,
-    primary = LightGrey,
-    onBackground = White,
-    onPrimary = Grey
+    primary = DarkChronoAccent,
+    onPrimary = DarkChronoBg,
+    primaryContainer = DarkChronoAccentSoft,
+    onPrimaryContainer = DarkChronoAccent,
+    secondary = DarkChronoSuccess,
+    onSecondary = DarkChronoBg,
+    background = DarkChronoBg,
+    onBackground = DarkChronoText,
+    surface = DarkChronoSurface,
+    onSurface = DarkChronoText,
+    surfaceVariant = DarkChronoSurfaceHigh,
+    onSurfaceVariant = DarkChronoMuted,
+    surfaceContainerLow = DarkChronoBg,
+    surfaceContainer = DarkChronoSurface,
+    surfaceContainerHigh = DarkChronoSurfaceHigh,
+    outline = DarkChronoBorder,
+    outlineVariant = DarkChronoBorder,
+    error = DarkChronoError,
+    onError = DarkChronoOnError,
 )
 
 private val LightColorScheme = lightColorScheme(
-    background = LightGrey,
-    primary = DarkGrey,
-    onBackground = Grey,
-    onPrimary = White
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    primary = LightChronoAccent,
+    onPrimary = LightChronoSurface,
+    primaryContainer = LightChronoAccentSoft,
+    onPrimaryContainer = LightChronoAccentText,
+    secondary = LightChronoSuccess,
+    onSecondary = LightChronoSurface,
+    background = LightChronoBg,
+    onBackground = LightChronoText,
+    surface = LightChronoSurface,
+    onSurface = LightChronoText,
+    surfaceVariant = LightChronoSurfaceHigh,
+    onSurfaceVariant = LightChronoMuted,
+    surfaceContainerLow = LightChronoBg,
+    surfaceContainer = LightChronoSurface,
+    surfaceContainerHigh = LightChronoSurfaceHigh,
+    outline = LightChronoBorder,
+    outlineVariant = LightChronoBorder,
+    error = LightChronoError,
+    onError = LightChronoOnError,
 )
+
+val LocalChronoColors = staticCompositionLocalOf { DarkChronoPalette }
+
+object HabiTimerTheme {
+    val colors: ChronoColors
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalChronoColors.current
+}
 
 @Composable
 fun HabiTimerTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = false,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
+    val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
+    val chronoPalette = if (darkTheme) DarkChronoPalette else LightChronoPalette
 
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
+    CompositionLocalProvider(LocalChronoColors provides chronoPalette) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = Typography,
+            content = content,
+        )
     }
-
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
 }
